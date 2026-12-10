@@ -1,0 +1,198 @@
+// This is a generated file - do not edit.
+//
+// Generated from services/role/RoleRevokePermission.proto.
+
+// @dart = 3.3
+
+// ignore_for_file: annotate_overrides, camel_case_types, comment_references
+// ignore_for_file: constant_identifier_names
+// ignore_for_file: curly_braces_in_flow_control_structures
+// ignore_for_file: deprecated_member_use_from_same_package, library_prefixes
+// ignore_for_file: non_constant_identifier_names, prefer_relative_imports
+
+import 'dart:core' as $core;
+
+import 'package:protobuf/protobuf.dart' as $pb;
+
+export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
+
+class RoleRevokePermission_Input extends $pb.GeneratedMessage {
+  factory RoleRevokePermission_Input({
+    $core.String? name,
+    $core.String? key,
+    $core.String? rangeEnd,
+  }) {
+    final result = RoleRevokePermission_Input._();
+    if (name != null) result.name = name;
+    if (key != null) result.key = key;
+    if (rangeEnd != null) result.rangeEnd = rangeEnd;
+    return result;
+  }
+
+  RoleRevokePermission_Input._();
+
+  factory RoleRevokePermission_Input.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RoleRevokePermission_Input()..mergeFromBuffer(data, registry);
+  factory RoleRevokePermission_Input.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RoleRevokePermission_Input()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RoleRevokePermission.Input',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'kk_etcd'),
+      createEmptyInstance: RoleRevokePermission_Input.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'name')
+    ..aOS(2, _omitFieldNames ? '' : 'key')
+    ..aOS(3, _omitFieldNames ? '' : 'rangeEnd')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RoleRevokePermission_Input clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RoleRevokePermission_Input copyWith(
+          void Function(RoleRevokePermission_Input) updates) =>
+      super.copyWith(
+              (message) => updates(message as RoleRevokePermission_Input))
+          as RoleRevokePermission_Input;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RoleRevokePermission_Input() / RoleRevokePermission_Input.new instead')
+  static RoleRevokePermission_Input create() => RoleRevokePermission_Input._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      RoleRevokePermission_Input._();
+  @$core.override
+  RoleRevokePermission_Input createEmptyInstance() =>
+      RoleRevokePermission_Input._();
+  @$core.pragma('dart2js:noInline')
+  static RoleRevokePermission_Input getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RoleRevokePermission_Input>(
+          RoleRevokePermission_Input.$_createMessage);
+  static RoleRevokePermission_Input? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get name => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set name($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasName() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearName() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get key => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set key($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasKey() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearKey() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get rangeEnd => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set rangeEnd($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasRangeEnd() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearRangeEnd() => $_clearField(3);
+}
+
+class RoleRevokePermission_Output extends $pb.GeneratedMessage {
+  factory RoleRevokePermission_Output() => RoleRevokePermission_Output._();
+
+  RoleRevokePermission_Output._();
+
+  factory RoleRevokePermission_Output.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RoleRevokePermission_Output()..mergeFromBuffer(data, registry);
+  factory RoleRevokePermission_Output.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RoleRevokePermission_Output()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RoleRevokePermission.Output',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'kk_etcd'),
+      createEmptyInstance: RoleRevokePermission_Output.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RoleRevokePermission_Output clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RoleRevokePermission_Output copyWith(
+          void Function(RoleRevokePermission_Output) updates) =>
+      super.copyWith(
+              (message) => updates(message as RoleRevokePermission_Output))
+          as RoleRevokePermission_Output;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RoleRevokePermission_Output() / RoleRevokePermission_Output.new instead')
+  static RoleRevokePermission_Output create() =>
+      RoleRevokePermission_Output._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      RoleRevokePermission_Output._();
+  @$core.override
+  RoleRevokePermission_Output createEmptyInstance() =>
+      RoleRevokePermission_Output._();
+  @$core.pragma('dart2js:noInline')
+  static RoleRevokePermission_Output getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RoleRevokePermission_Output>(
+          RoleRevokePermission_Output.$_createMessage);
+  static RoleRevokePermission_Output? _defaultInstance;
+}
+
+/// revoke permission
+class RoleRevokePermission extends $pb.GeneratedMessage {
+  factory RoleRevokePermission() => RoleRevokePermission._();
+
+  RoleRevokePermission._();
+
+  factory RoleRevokePermission.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RoleRevokePermission()..mergeFromBuffer(data, registry);
+  factory RoleRevokePermission.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RoleRevokePermission()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RoleRevokePermission',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'kk_etcd'),
+      createEmptyInstance: RoleRevokePermission.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RoleRevokePermission clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RoleRevokePermission copyWith(void Function(RoleRevokePermission) updates) =>
+      super.copyWith((message) => updates(message as RoleRevokePermission))
+          as RoleRevokePermission;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RoleRevokePermission() / RoleRevokePermission.new instead')
+  static RoleRevokePermission create() => RoleRevokePermission._();
+  static $pb.GeneratedMessage $_createMessage() => RoleRevokePermission._();
+  @$core.override
+  RoleRevokePermission createEmptyInstance() => RoleRevokePermission._();
+  @$core.pragma('dart2js:noInline')
+  static RoleRevokePermission getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RoleRevokePermission>(
+          RoleRevokePermission.$_createMessage);
+  static RoleRevokePermission? _defaultInstance;
+}
+
+const $core.bool _omitFieldNames =
+    $core.bool.fromEnvironment('protobuf.omit_field_names');
+const $core.bool _omitMessageNames =
+    $core.bool.fromEnvironment('protobuf.omit_message_names');

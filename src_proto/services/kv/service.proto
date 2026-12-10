@@ -1,0 +1,25 @@
+edition = "2024";
+package kk_etcd;
+
+import "extensions/extend_method.proto";
+import "services/kv/KVDel.proto";
+import "services/kv/KVGet.proto";
+import "services/kv/KVList.proto";
+import "services/kv/KVPut.proto";
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/services/kv";
+
+service KV {
+  rpc KVDel(KVDel.Input) returns (KVDel.Output) {
+    option (kk_protobuf.interceptor_list) = INTERCEPTOR_TYPE_AUTH;
+  }
+  rpc KVGet(KVGet.Input) returns (KVGet.Output) {
+    option (kk_protobuf.interceptor_list) = INTERCEPTOR_TYPE_AUTH;
+  }
+  rpc KVList(KVList.Input) returns (KVList.Output) {
+    option (kk_protobuf.interceptor_list) = INTERCEPTOR_TYPE_AUTH;
+  }
+  rpc KVPut(KVPut.Input) returns (KVPut.Output) {
+    option (kk_protobuf.interceptor_list) = INTERCEPTOR_TYPE_AUTH;
+  }
+}

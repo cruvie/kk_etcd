@@ -1,0 +1,17 @@
+edition = "2024";
+package kk_etcd;
+
+import "extensions/extend_method.proto";
+import "services/service/DeregisterService.proto";
+import "services/service/ServiceList.proto";
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/services/service";
+
+service Service {
+  rpc DeregisterService(DeregisterService.Input) returns (DeregisterService.Output) {
+    option (kk_protobuf.interceptor_list) = INTERCEPTOR_TYPE_AUTH;
+  }
+  rpc ServiceList(ServiceList.Input) returns (ServiceList.Output) {
+    option (kk_protobuf.interceptor_list) = INTERCEPTOR_TYPE_AUTH;
+  }
+}

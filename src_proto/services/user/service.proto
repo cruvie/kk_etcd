@@ -1,0 +1,39 @@
+edition = "2024";
+package kk_etcd;
+
+import "extensions/extend_method.proto";
+import "services/user/GetUser.proto";
+import "services/user/Login.proto";
+import "services/user/Logout.proto";
+import "services/user/MyInfo.proto";
+import "services/user/UserAdd.proto";
+import "services/user/UserDelete.proto";
+import "services/user/UserGrantRole.proto";
+import "services/user/UserList.proto";
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/services/user";
+
+service User {
+  rpc GetUser(GetUser.Input) returns (GetUser.Output) {
+    option (kk_protobuf.interceptor_list) = INTERCEPTOR_TYPE_AUTH;
+  }
+  rpc Login(Login.Input) returns (Login.Output) {}
+  rpc Logout(Logout.Input) returns (Logout.Output) {
+    option (kk_protobuf.interceptor_list) = INTERCEPTOR_TYPE_AUTH;
+  }
+  rpc MyInfo(MyInfo.Input) returns (MyInfo.Output) {
+    option (kk_protobuf.interceptor_list) = INTERCEPTOR_TYPE_AUTH;
+  }
+  rpc UserAdd(UserAdd.Input) returns (UserAdd.Output) {
+    option (kk_protobuf.interceptor_list) = INTERCEPTOR_TYPE_AUTH;
+  }
+  rpc UserDelete(UserDelete.Input) returns (UserDelete.Output) {
+    option (kk_protobuf.interceptor_list) = INTERCEPTOR_TYPE_AUTH;
+  }
+  rpc UserGrantRole(UserGrantRole.Input) returns (UserGrantRole.Output) {
+    option (kk_protobuf.interceptor_list) = INTERCEPTOR_TYPE_AUTH;
+  }
+  rpc UserList(UserList.Input) returns (UserList.Output) {
+    option (kk_protobuf.interceptor_list) = INTERCEPTOR_TYPE_AUTH;
+  }
+}

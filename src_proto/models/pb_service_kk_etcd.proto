@@ -1,0 +1,20 @@
+edition = "2024";
+package kk_etcd;
+
+import "models/pb_service_registration.proto";
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/models";
+
+message PBService {
+  kk_etcd.PBServiceRegistration service_registration = 1;
+  enum ServiceStatus {
+    UNKNOWN = 0;
+    RUNNING = 1;
+    STOP = 2;
+  }
+  ServiceStatus status = 5;
+}
+
+message PBListService {
+  repeated PBService list_service = 1;
+}

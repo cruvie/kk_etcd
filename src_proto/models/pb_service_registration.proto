@@ -1,0 +1,35 @@
+edition = "2024";
+package kk_etcd;
+
+import "google/protobuf/duration.proto";
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/models";
+
+enum PBServiceType {
+  UNKNOWN = 0;
+  HTTP = 1;
+  GRPC = 2;
+}
+
+message PBServiceRegistration {
+  PBServiceType service_type = 1;
+  string service_name = 2;
+  string service_addr = 3;
+  PBCheckConfig check_config = 4;
+  message PBCheckConfig {
+    PBServiceType type = 1; // Http or Grpc
+    // check timeout
+    // must grater than 1 second
+    google.protobuf.Duration timeout = 2;
+    // check interval, kk_etcd will per Interval to send check request
+    // must grater than Timeout
+    google.protobuf.Duration interval = 3;
+    // Http default http://+Addr+/KKHealthCheck
+    // Grpc Addr in ServiceRegistration
+    string addr = 4;
+  }
+}
+
+message PBListServiceRegistration {
+  repeated PBServiceRegistration list = 1;
+}

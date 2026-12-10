@@ -1,0 +1,11 @@
+Port: 2333
+DebugMode: false
+# RootPassword 是 etcd root 用户的初始密码；首次启动时会用于初始化 etcd 认证。
+RootPassword: root
+Etcd:
+  Endpoints:
+    - http://etcd:2379
+# 当前版本未启用 JWT，保留配置以兼容既有配置文件。
+JWT:
+  Key: example-development-key
+  ExpireTime: 1440

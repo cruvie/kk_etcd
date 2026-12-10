@@ -1,179 +1,56 @@
-# Etcd UI
+# KK ETCD
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/cruvie/kk_etcd_go.svg)](https://pkg.go.dev/github.com/cruvie/kk_etcd_go)
+基于 etcd 的配置中心、服务注册发现与 Web 管理界面。仓库按 Go、Flutter、协议源和容器镜像分区维护。
 
-A modern and easy to use Client/UI for `Etcd`
+```text
+.
+├── go.mod       # 唯一 Go 模块，module github.com/cruvie/kk_etcd
+├── go.sum       # Go 依赖锁定
+├── src_go/      # Go 服务端、SDK 与 ConnectRPC v2 实现
+├── src_ui/      # Flutter 客户端、平台工程和本地生成的 Dart 协议代码
+├── src_proto/   # Go / Flutter 共用的唯一协议源
+├── src_image/   # Dockerfile、Compose 和镜像构建脚本
+├── example/     # 使用发布镜像的部署示例
+├── doc/         # 跨子项目文档
+└── scripts/     # 工作区脚本
+```
 
-A Configuration center and Service registration and discovery platform based on `Etcd`
+## 本地启动
 
-## Feature
-
-- [x] Configuration center
-
-- [x] Service registration and discovery for Http/gRPC Server
-
-- [x] User management
-
-- [x] Role management
-
-
-## service
-
-![ui](https://github.com/cruvie/kk_etcd_ui/blob/master/lib/assets/images/ui.png?raw=true)
-
-## key value
-
-![ui](https://github.com/cruvie/kk_etcd_ui/blob/master/lib/assets/images/ui2.png?raw=true)
-
-# How to use?🤔
-
-download [example](https://github.com/cruvie/kk_etcd_go/tree/master/example)
+需要安装 Just、Docker（含 Compose）、Buildx 和 Flutter SDK：
 
 ```shell
-cd example
-docker-compose up -d
+just image up
 ```
 
-you can change `version` to a specific version
-on [docker hub](https://hub.docker.com/r/cruvie/kk_etcd_ui/tags)
+启动完成后访问 <http://localhost:2334>。命令会先编译 Flutter Web，再构建 Go、Nginx 和 etcd 镜像。
 
-# Warning ❗
-
-Make sure the client and server use the same version, they will be updated together,
-incompatible versions may make some unexpected errors.
-
-# Client
-
-[Homepage Client](https://github.com/cruvie/kk_etcd_ui)
-
-[Download](https://github.com/cruvie/kk_etcd_ui/releases)
-
-| Windows/MacOS/Linux | Web               | Docker |
-|---------------------|-------------------|--------| 
-| ✅                   | ✅                 | ✅      |
-| build from source   | build from source | ✅      |
-
-then visit http://localhost:2334
-
-## Server
-
-[Homepage Server](https://github.com/cruvie/kk_etcd_go)
-
-# SDK
+停止服务：
 
 ```shell
-  go get github.com/cruvie/kk_etcd_go@latest
+just image down
 ```
 
-## Put/Get config into/from etcd in yaml/json format
+## 开发命令
 
-refers
-to [Put/Get](https://github.com/cruvie/kk_etcd_go/blob/566e340dee0ca3b38bff574fe223887035fe67d6/kk_etcd/kv_test.go)
-
-## Register Http/gRPC Service to etcd
-
-refers
-to [Register Http Service](https://github.com/cruvie/kk_etcd_go/blob/566e340dee0ca3b38bff574fe223887035fe67d6/kk_etcd/service_test.go)
-
-## Get a grpc client from etcd
-
-refers
-to [GetGrpcClient](https://github.com/cruvie/kk_etcd_go/blob/566e340dee0ca3b38bff574fe223887035fe67d6/kk_etcd/service_grpc.go)
-
-# Service Hub Design
-
-## Server init
-
-```mermaid
-sequenceDiagram
-    actor Server
-    Server ->> ServiceHub: Server init
-    Etcd ->> ServiceHub: Get service from etcd
-    ServiceHub ->> DeadHub: putToDeadHub
-    DeadHub ->> Checker: startNewCheck
+```shell
+just --list
+just proto check
+just proto generate
+just go test
+just go lint
+just ui lint
+just ui test
 ```
 
-## Register a service
+协议只在 `src_proto/` 修改，统一使用 `edition = "2024"`。生成结果分别写入 `src_go/gen/` 与 `src_ui/lib/gen/`；Go 与 Flutter 均通过 ConnectRPC v2 通信，不再使用 `improbable-eng/grpc-web`。
 
-```mermaid
-sequenceDiagram
-    actor Client
-    Client ->> SerService: RegisterService
-    SerService -->> SerService: CheckConfig
-    SerService ->> Etcd: Put service info to etcd
-    Etcd -->> ServiceHub: Trigger watch event(EventTypePut)
-    ServiceHub ->> DeadHub: putToDeadHub
-    DeadHub ->> Checker: startNewCheck
+## 仅运行服务端子项目
+
+先确保本地 etcd 可访问，然后执行：
+
+```shell
+just go run
 ```
 
-## Deregister a service
-
-```mermaid
-sequenceDiagram
-    actor Client
-    Client ->> SerService: DeregisterService
-    SerService ->> Etcd: Delete Service from etcd
-    Etcd -->> ServiceHub: Trigger watch event(EventTypeDelete)
-    ServiceHub ->> DeadHub: delFromDeadHub
-    ServiceHub ->> AliveHub: delFromAliveHub
-    AliveHub ->> Etcd: putAliveHubToEtcd
-    ServiceHub ->> Checker: stopCheck
-```
-
-## Health check
-
-```go
-var runningCheck = make(map[string /*UniqueKey*/ ]*checkT)
-```
-
-```mermaid
-sequenceDiagram
-    ServiceHub ->> Checker: startNewCheck
-    Checker ->> stopCheck: stopCheck
-    stopCheck ->> stopCheck: cancel ctx and delete from runningCheck Map
-    Checker ->> Checker: save to runningCheck Map and with cancelCtx
-    loop Check every service with thier own check config
-        Checker ->> Checker: checkGrpc/checkHttp
-        alt if status is healthy
-            Checker ->> ServerHub: update
-            ServerHub ->> AliveHub: putToAliveHub(if not exist)
-            AliveHub ->> Etcd: putAliveHubToEtcd
-            ServerHub ->> DeadHub: delFromDeadHub
-        end
-    end
-```
-
-## Get a grpc connection
-
-```mermaid
-sequenceDiagram
-    actor Client
-    Client ->> kk_etcd: GetGrpcClient(serviceName)
-    kk_etcd ->> SerService: GetServiceAddr(connType, serviceName)
-    SerService ->> Etcd: getAliveHubFromEtcd(getHubFromEtcd)
-    loop HealthCheck
-        SerService -->> SerService: Get one random service (getOneAliveService)
-        SerService -->> SerService: Check connection status(checkGrpc)
-        SerService -->> kk_etcd: status ok
-    end
-    kk_etcd -->> kk_etcd: Build grpc client
-    kk_etcd -->> Client: Return grpc client
-```
-
-# Contribute
-
-Feel free to send pull requests or fire issues
-if you encounter any bugs or have suggestions.
-
-# Donate
-
-Buy me a cup of coffee ☕️ if you like this project and want to keep it active.
-
-| Alipay                                                                                         | Wechat                                                                                         |
-|------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|
-| ![alipay](https://github.com/cruvie/kk_etcd_ui/blob/master/lib/assets/pay/alipay.png?raw=true) | ![wechat](https://github.com/cruvie/kk_etcd_ui/blob/master/lib/assets/pay/wechat.png?raw=true) | 
-
-# Thanks
-
-This project is supported by [JetBrains](https://jb.gg/OpenSourceSupport).
-![JetBrains logo](https://resources.jetbrains.com/storage/products/company/brand/logos/jetbrains.png)
+默认配置位于 `src_go/internal/config/config.yml`，也可以通过 `--config` 或 `KK_ETCD_CONFIG` 指定其他文件。

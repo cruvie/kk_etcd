@@ -1,0 +1,19 @@
+edition = "2024";
+package kk_etcd;
+
+import "models/pb_service_kk_etcd.proto";
+import "models/pb_service_registration.proto";
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/services/service";
+
+//list server
+message ServiceList {
+  export message Input {
+    kk_etcd.PBServiceType service_type = 1;
+    string service_name = 2;
+  }
+
+  export message Output {
+    kk_etcd.PBListService service_list = 1;
+  }
+}

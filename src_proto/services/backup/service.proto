@@ -1,0 +1,29 @@
+edition = "2024";
+package kk_etcd;
+
+import "extensions/extend_method.proto";
+import "services/backup/AllKVsBackup.proto";
+import "services/backup/AllKVsRestore.proto";
+import "services/backup/Snapshot.proto";
+import "services/backup/SnapshotInfo.proto";
+import "services/backup/SnapshotRestore.proto";
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/services/backup";
+
+service Backup {
+  rpc AllKVsBackup(AllKVsBackup.Input) returns (AllKVsBackup.Output) {
+    option (kk_protobuf.interceptor_list) = INTERCEPTOR_TYPE_AUTH;
+  }
+  rpc AllKVsRestore(AllKVsRestore.Input) returns (AllKVsRestore.Output) {
+    option (kk_protobuf.interceptor_list) = INTERCEPTOR_TYPE_AUTH;
+  }
+  rpc Snapshot(Snapshot.Input) returns (Snapshot.Output) {
+    option (kk_protobuf.interceptor_list) = INTERCEPTOR_TYPE_AUTH;
+  }
+  rpc SnapshotInfo(SnapshotInfo.Input) returns (SnapshotInfo.Output) {
+    option (kk_protobuf.interceptor_list) = INTERCEPTOR_TYPE_AUTH;
+  }
+  rpc SnapshotRestore(SnapshotRestore.Input) returns (SnapshotRestore.Output) {
+    option (kk_protobuf.interceptor_list) = INTERCEPTOR_TYPE_AUTH;
+  }
+}

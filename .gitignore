@@ -1,46 +1,32 @@
-# Miscellaneous
-*.class
-*.log
+# 本地配置、运行时数据和凭据。
+src_go/config.toml
+src_go/bin/
+src_go/runtime/
+src_ui/.env
+runtime/
+src_image/dist/
+example/runtime/
+
+# Go / Flutter 构建输出。
+src_go/vendor/
+src_ui/.dart_tool/
+src_ui/.flutter-plugins
+src_ui/.flutter-plugins-dependencies
+src_ui/build/
+src_ui/**/Pods/
+src_ui/**/.symlinks/
+src_ui/**/Flutter/ephemeral/
+src_ui/**/Flutter/Generated.xcconfig
+src_ui/**/Flutter/flutter_export_environment.sh
+src_image/**/tarball/
+
+# 通用依赖、缓存和 IDE 文件。
+.pnpm-store/
+playwright-report/
+test-results/
+__pycache__/
 *.pyc
-*.swp
+*.log
 .DS_Store
-.atom/
-.build/
-.buildlog/
-.history
-.svn/
-.swiftpm/
-migrate_working_dir/
-
-# IntelliJ related
-*.iml
-*.ipr
-*.iws
 .idea/
-
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
-
-# Flutter/Dart/Pub related
-**/doc/api/
-**/ios/Flutter/.last_build_id
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-.packages
-.pub-cache/
-.pub/
-/build/
-
-# Symbolication related
-app.*.symbols
-
-# Obfuscation related
-app.*.map.json
-
-# Android Studio will place build artifacts here
-/android/app/debug
-/android/app/profile
-/android/app/release
+*.iml

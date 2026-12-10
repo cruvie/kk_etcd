@@ -1,0 +1,15 @@
+edition = "2024";
+package kk_etcd;
+
+import "models/pb_role_kk_etcd.proto";
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/services/role";
+//grant permission
+message RoleGrantPermission {
+  export message Input {
+    string name = 1;
+    kk_etcd.PBPermission perm = 2;
+  }
+
+  export message Output {}
+}

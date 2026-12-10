@@ -1,0 +1,13 @@
+edition = "2024";
+package kk_etcd;
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/models";
+
+message PBKV {
+  string key = 1;
+  string value = 2;
+}
+
+message PBListKV {
+  repeated PBKV list_kv = 1;
+}

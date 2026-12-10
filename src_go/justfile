@@ -1,0 +1,39 @@
+# brew install just
+
+set shell := ["zsh", "-ic"]
+
+default: fix-fmt
+
+deadcode:
+	go tool deadcode ./...
+
+govulncheck:
+	go tool govulncheck ./...
+
+build:
+	go build -o bin/kk-etcd ./main
+
+run:
+	go run ./main
+
+fix-fmt:
+    go fix ./...
+    go tool gofumpt -l -w .
+
+lint:
+	go tool golangci-lint version
+	go tool golangci-lint run
+
+update-dep:
+	go get -u ./...
+	go get tool
+	go mod tidy
+
+test:
+	go test ./...
+
+test-integration:
+	go test -tags=integration ./kk_etcd ./doc
+
+generate-api:
+	go test -tags=generate ./internal/service_hub/...

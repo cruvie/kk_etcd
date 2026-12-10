@@ -1,0 +1,12 @@
+edition = "2024";
+package kk_etcd;
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/services/kv";
+//del kv
+message KVDel {
+  export message Input {
+    string key = 1;
+  }
+
+  export message Output {}
+}

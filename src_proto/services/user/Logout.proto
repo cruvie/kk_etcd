@@ -1,0 +1,10 @@
+edition = "2024";
+package kk_etcd;
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/services/user";
+//logout
+message Logout {
+  export message Input {}
+
+  export message Output {}
+}

@@ -1,0 +1,15 @@
+edition = "2024";
+package kk_etcd;
+
+import "models/pb_service_kk_etcd.proto";
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/services/service";
+
+//deregister server
+message DeregisterService {
+  export message Input {
+    kk_etcd.PBService service = 1;
+  }
+
+  export message Output {}
+}

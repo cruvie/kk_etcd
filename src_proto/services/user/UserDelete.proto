@@ -1,0 +1,12 @@
+edition = "2024";
+package kk_etcd;
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/services/user";
+//delete user
+message UserDelete {
+  export message Input {
+    string user_name = 1;
+  }
+
+  export message Output {}
+}

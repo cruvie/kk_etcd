@@ -1,0 +1,28 @@
+version: v2
+inputs:
+  - directory: .
+    paths:
+      - extensions
+      - models
+      - services/backup
+      - services/kv
+      - services/role
+      - services/service
+      - services/user
+plugins:
+  - remote: buf.build/protocolbuffers/go
+    out: ../src_go/gen
+    opt:
+      - paths=source_relative
+  - remote: buf.build/grpc/go
+    out: ../src_go/gen
+    opt:
+      - paths=source_relative
+  - remote: buf.build/protocolbuffers/dart
+    out: ../src_ui/lib/gen
+  - remote: buf.build/connectrpc/go
+    out: ../src_go/gen
+    opt:
+      - paths=source_relative
+  - remote: buf.build/connectrpc/dart
+    out: ../src_ui/lib/gen

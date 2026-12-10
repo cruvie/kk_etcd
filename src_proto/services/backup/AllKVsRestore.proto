@@ -1,0 +1,12 @@
+edition = "2024";
+package kk_etcd;
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/services/backup";
+//all kvs restore
+message AllKVsRestore {
+  export message Input {
+    bytes file = 2;
+  }
+
+  export message Output {}
+}

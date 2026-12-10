@@ -1,0 +1,23 @@
+set shell := ["zsh", "-ic"]
+
+default:
+    @just --list
+
+pub-get:
+    flutter pub get
+
+run:
+    flutter run
+
+lint:
+    flutter analyze --no-fatal-infos
+
+test:
+    flutter test
+
+build-web:
+    flutter build web --release
+
+fix:
+    dart fix --apply
+check: lint test

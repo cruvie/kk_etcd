@@ -1,0 +1,17 @@
+edition = "2024";
+package kk_etcd;
+
+import "models/pb_user_kk_etcd.proto";
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/services/user";
+
+//get user
+message GetUser {
+  export message Input {
+    string user_name = 1;
+  }
+
+  export message Output {
+    kk_etcd.PBUser user = 1;
+  }
+}

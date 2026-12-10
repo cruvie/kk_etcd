@@ -1,0 +1,14 @@
+edition = "2024";
+package kk_etcd;
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/services/role";
+//revoke permission
+message RoleRevokePermission {
+  export message Input {
+    string name = 1;
+    string key = 2;
+    string range_end = 3;
+  }
+
+  export message Output {}
+}

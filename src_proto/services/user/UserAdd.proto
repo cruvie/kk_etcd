@@ -1,0 +1,14 @@
+edition = "2024";
+package kk_etcd;
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/services/user";
+//add user
+message UserAdd {
+  export message Input {
+    string user_name = 2;
+    string password = 3;
+    repeated string roles = 4;
+  }
+
+  export message Output {}
+}

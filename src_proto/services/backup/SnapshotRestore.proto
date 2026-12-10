@@ -1,0 +1,12 @@
+edition = "2024";
+package kk_etcd;
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/services/backup";
+//snapshot restore
+message SnapshotRestore {
+  export message Input {}
+
+  export message Output {
+    string cmd_str = 1;
+  }
+}

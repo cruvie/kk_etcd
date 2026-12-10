@@ -1,0 +1,52 @@
+name: kk-etcd-local
+
+services:
+  etcd:
+    image: quay.io/coreos/etcd:v3.6.0
+    command:
+      - /usr/local/bin/etcd
+      - --data-dir=/etcd-data
+      - --name=node1
+      - --initial-advertise-peer-urls=http://etcd:2380
+      - --listen-peer-urls=http://0.0.0.0:2380
+      - --advertise-client-urls=http://etcd:2379
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --initial-cluster=node1=http://etcd:2380
+    ports:
+      - "2379:2379"
+      - "2380:2380"
+    volumes:
+      - etcd-data:/etcd-data
+    restart: unless-stopped
+
+  kk-etcd-go:
+    build:
+      context: ../..
+      dockerfile: src_image/go/Dockerfile
+      args:
+        GOVERSION: 1.27.0
+    image: cruvie/kk_etcd_go:local
+    command: ["--config", "/app/config/config.yml"]
+    ports:
+      - "2333:2333"
+      - "2444:2444"
+    volumes:
+      - ./config.yml:/app/config/config.yml:ro
+    depends_on:
+      etcd:
+        condition: service_started
+    restart: unless-stopped
+
+  kk-etcd-ui:
+    build:
+      context: ../..
+      dockerfile: src_image/ui/Dockerfile
+    image: cruvie/kk_etcd_ui:local
+    ports:
+      - "2334:80"
+    depends_on:
+      - kk-etcd-go
+    restart: unless-stopped
+
+volumes:
+  etcd-data:

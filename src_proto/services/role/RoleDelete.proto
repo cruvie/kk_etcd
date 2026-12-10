@@ -1,0 +1,12 @@
+edition = "2024";
+package kk_etcd;
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/services/role";
+//delete role
+message RoleDelete {
+  export message Input {
+    string name = 1;
+  }
+
+  export message Output {}
+}

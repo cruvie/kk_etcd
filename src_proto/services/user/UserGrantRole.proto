@@ -1,0 +1,13 @@
+edition = "2024";
+package kk_etcd;
+
+option go_package = "github.com/cruvie/kk_etcd/src_go/gen/services/user";
+//grant role
+message UserGrantRole {
+  export message Input {
+    string user_name = 2;
+    repeated string roles = 4;
+  }
+
+  export message Output {}
+}
