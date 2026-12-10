@@ -1,0 +1,13 @@
+# Keep generated protocol, ConnectRPC, Riverpod, and localization code out of GitHub language statistics.
+src_go/gen/** linguist-generated=true linguist-detectable=false
+src_ui/lib/gen/** linguist-generated=true linguist-detectable=false
+src_ui/lib/**/*.g.dart linguist-generated=true linguist-detectable=false
+src_ui/lib/l10n/generated/** linguist-generated=true linguist-detectable=false
+
+# Exclude Flutter platform scaffolding and generated native project files.
+src_ui/android/** linguist-vendored=true linguist-detectable=false
+src_ui/ios/** linguist-vendored=true linguist-detectable=false
+src_ui/linux/** linguist-vendored=true linguist-detectable=false
+src_ui/macos/** linguist-vendored=true linguist-detectable=false
+src_ui/windows/** linguist-vendored=true linguist-detectable=false
+src_ui/web/** linguist-vendored=true linguist-detectable=false
