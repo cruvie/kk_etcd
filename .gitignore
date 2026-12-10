@@ -1,4 +1,4 @@
-# 本地配置、运行时数据和凭据。
+# Local configuration, runtime data, and credentials.
 src_go/config.toml
 src_go/bin/
 src_go/runtime/
@@ -7,7 +7,7 @@ runtime/
 src_image/dist/
 example/runtime/
 
-# Go / Flutter 构建输出。
+# Go / Flutter build output.
 src_go/vendor/
 src_ui/.dart_tool/
 src_ui/.flutter-plugins
@@ -20,7 +20,7 @@ src_ui/**/Flutter/Generated.xcconfig
 src_ui/**/Flutter/flutter_export_environment.sh
 src_image/**/tarball/
 
-# 通用依赖、缓存和 IDE 文件。
+# Shared dependencies, caches, and IDE files.
 .pnpm-store/
 playwright-report/
 test-results/

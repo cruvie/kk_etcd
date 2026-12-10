@@ -4,7 +4,7 @@ import 'package:kk_etcd/l10n/generated/app_localizations.dart';
 import 'package:kk_etcd/pages/page_not_found/page_not_found.dart';
 
 void main() {
-  testWidgets('错误页可以正常构建', (WidgetTester tester) async {
+  testWidgets('error page renders successfully', (WidgetTester tester) async {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('en'),

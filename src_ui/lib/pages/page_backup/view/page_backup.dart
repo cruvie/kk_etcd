@@ -16,20 +16,16 @@ class _PageBackupState extends ConsumerState<PageBackup>
   @override
   bool get wantKeepAlive => true;
 
-  late final tabController =
-  TabController(vsync: this, length: getTabs().length);
+  late final tabController = TabController(
+    vsync: this,
+    length: getTabs().length,
+  );
 
   List<Tab> getTabs() {
-    return [
-      Tab(text: lTr(context).snapshot),
-      Tab(text: lTr(context).kVBackup),
-    ];
+    return [Tab(text: lTr(context).snapshot), Tab(text: lTr(context).kVBackup)];
   }
 
-  List<Widget> pages = [
-    const PageSnapshot(),
-    const PageKVBackup(),
-  ];
+  List<Widget> pages = [const PageSnapshot(), const PageKVBackup()];
 
   @override
   Widget build(BuildContext context) {
@@ -43,10 +39,7 @@ class _PageBackupState extends ConsumerState<PageBackup>
           tabAlignment: TabAlignment.center,
         ),
       ),
-      body: TabBarView(
-        controller: tabController,
-        children: pages,
-      ),
+      body: TabBarView(controller: tabController, children: pages),
     );
   }
 }

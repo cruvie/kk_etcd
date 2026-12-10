@@ -47,7 +47,7 @@ func (x *SerService) ServiceList(serviceType models.PBServiceType, serviceName s
 		return nil, err
 	}
 
-	aliveStatuMap := hub.aliveHub.Data() // todo 死锁！！
+	aliveStatuMap := hub.aliveHub.Data() // TODO: this can deadlock.
 	deadStatuMap := hub.deadHub.Data()
 
 	getStatus := func(item *models.PBServiceRegistration) models.PBService_ServiceStatus {

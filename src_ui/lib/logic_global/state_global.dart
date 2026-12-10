@@ -15,6 +15,7 @@ class StateGlobal {
   String servicePort = '';
 
   PageController pageController = PageController();
+  int pageIndex = 0;
 }
 
 @Riverpod(keepAlive: true)
@@ -76,5 +77,7 @@ class Global extends _$Global {
           element.runtimeType.toString() == page.runtimeType.toString(),
     );
     state.pageController.jumpToPage(index);
+    state.pageIndex = index;
+    ref.notifyListeners();
   }
 }

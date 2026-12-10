@@ -13,8 +13,8 @@ extend google.protobuf.MethodOptions {
 
 enum InterceptorType {
   INTERCEPTOR_TYPE_UNSPECIFIED = 0;
-  // 认证拦截器
+  // Authentication interceptor.
   INTERCEPTOR_TYPE_AUTH = 1;
-  // 内部调用拦截器
+  // Internal-only interceptor.
   INTERCEPTOR_TYPE_INTERNAL_ONLY = 2;
 }

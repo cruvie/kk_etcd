@@ -208,4 +208,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearLocalData => 'Clear local data';
+
+  @override
+  String get workspace => 'Workspace';
+
+  @override
+  String get operations => 'Operations';
+
+  @override
+  String get accessControl => 'Access Control';
+
+  @override
+  String get connected => 'Connected';
+
+  @override
+  String get workspaceSubtitle => 'Manage your etcd cluster from one focused workspace';
+
+  @override
+  String get loginEyebrow => 'ETCD OPERATIONS';
+
+  @override
+  String get loginHeadline => 'A calmer way to operate etcd.';
+
+  @override
+  String get loginDescription => 'Manage services, keys, access control and backups from one focused workspace.';
+
+  @override
+  String get loginCardTitle => 'Welcome back';
+
+  @override
+  String get loginCardSubtitle => 'Connect to your etcd cluster to continue.';
+
+  @override
+  String get serverPort => 'Port';
+
+  @override
+  String get secureAccess => 'Secure access';
+
+  @override
+  String get realTimeControl => 'Real-time control';
+
+  @override
+  String get unifiedWorkspace => 'Unified workspace';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get noData => 'No records yet';
+
+  @override
+  String get running => 'Running';
+
+  @override
+  String get stopped => 'Stopped';
+
+  @override
+  String get unknown => 'Unknown';
 }

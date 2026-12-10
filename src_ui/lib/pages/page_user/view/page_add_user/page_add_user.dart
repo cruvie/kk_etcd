@@ -4,7 +4,7 @@ import 'package:kk_etcd/gen/services/user/UserAdd.pb.dart';
 import 'package:kk_etcd/l10n/l10n.dart';
 import 'package:kk_etcd/pages/page_user/logic/state_user.dart';
 
-import 'package:kk_kit/kk_widget/kk_card.dart';
+import 'package:kk_etcd/ui/app_components.dart';
 
 class PageAddUser extends ConsumerStatefulWidget {
   const PageAddUser({super.key});
@@ -27,13 +27,11 @@ class _PageAddUserState extends ConsumerState<PageAddUser> {
         key: _formKey,
         child: ListView(
           children: [
-            KKCard(
+            AppCard(
               padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
               child: TextFormField(
                 controller: _nameController,
-                decoration: InputDecoration(
-                  icon: Text(lTr(context).username),
-                ),
+                decoration: InputDecoration(icon: Text(lTr(context).username)),
                 validator: (String? value) {
                   if (value == null || value.isEmpty) {
                     return 'username empty';
@@ -42,13 +40,11 @@ class _PageAddUserState extends ConsumerState<PageAddUser> {
                 },
               ),
             ),
-            KKCard(
+            AppCard(
               padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
               child: TextFormField(
                 controller: _passwordController,
-                decoration: InputDecoration(
-                  icon: Text(lTr(context).password),
-                ),
+                decoration: InputDecoration(icon: Text(lTr(context).password)),
                 validator: (String? value) {
                   if (value == null || value.isEmpty) {
                     return 'password empty';
@@ -76,7 +72,7 @@ class _PageAddUserState extends ConsumerState<PageAddUser> {
                 },
                 child: Text(lTr(context).buttonSave),
               ),
-            )
+            ),
           ],
         ),
       ),

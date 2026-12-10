@@ -4,7 +4,7 @@ import 'package:kk_etcd/gen/services/kv/KVPut.pb.dart';
 import 'package:kk_etcd/l10n/l10n.dart';
 import 'package:kk_etcd/pages/page_kv/logic/state_kv.dart';
 
-import 'package:kk_kit/kk_widget/kk_card.dart';
+import 'package:kk_etcd/ui/app_components.dart';
 
 class KVEdit extends ConsumerStatefulWidget {
   const KVEdit({super.key});
@@ -26,10 +26,11 @@ class _KVEditState extends ConsumerState<KVEdit> {
       key: _formKey,
       child: ListView(
         children: [
-          KKCard(
-              padding: const EdgeInsets.all(20),
-              child: Text(watchKV.currentKV.key)),
-          KKCard(
+          AppCard(
+            padding: const EdgeInsets.all(20),
+            child: Text(watchKV.currentKV.key),
+          ),
+          AppCard(
             padding: const EdgeInsets.all(20),
             child: TextFormField(
               controller: _valueController,
@@ -59,7 +60,7 @@ class _KVEditState extends ConsumerState<KVEdit> {
               },
               child: Text(lTr(context).buttonSave),
             ),
-          )
+          ),
         ],
       ),
     );

@@ -2,8 +2,6 @@
 .github
 .idea
 .DS_Store
-doc
-scripts
 src_image/dist
 src_go/bin
 src_go/runtime

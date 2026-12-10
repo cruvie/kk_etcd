@@ -15,7 +15,7 @@ import 'package:kk_etcd/utils/connect/client.dart';
 import 'package:kk_etcd/utils/tools/local_storage.dart';
 
 import 'package:kk_kit/kk_util/log.dart';
-import 'package:kk_kit/kk_widget/kk_snack_bar.dart';
+import 'package:kk_etcd/ui/app_components.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'state_user.g.dart';
@@ -98,11 +98,11 @@ class User extends _$User {
     bool finished = false;
     try {
       await userClientStub.userAdd(param);
-      KKSnackBar.ok(getGlobalCtx(), const Text('add success'));
+      AppSnackBar.ok(getGlobalCtx(), const Text('add success'));
       finished = true;
     } catch (e) {
       log.info("userAdd $e");
-      KKSnackBar.error(getGlobalCtx(), const Text('add error'));
+      AppSnackBar.error(getGlobalCtx(), const Text('add error'));
       finished = false;
     }
     return finished;
@@ -111,7 +111,7 @@ class User extends _$User {
   Future<void> userDelete(UserDelete_Input param) async {
     try {
       await userClientStub.userDelete(param);
-      KKSnackBar.ok(getGlobalCtx(), const Text('delete success'));
+      AppSnackBar.ok(getGlobalCtx(), const Text('delete success'));
       state.pbListUser.listUser.removeWhere(
         (element) => element.userName == param.userName,
       );
@@ -125,13 +125,13 @@ class User extends _$User {
     bool finished = false;
     try {
       await userClientStub.userGrantRole(param);
-      KKSnackBar.ok(getGlobalCtx(), const Text('grant success'));
+      AppSnackBar.ok(getGlobalCtx(), const Text('grant success'));
       await userList();
       ref.notifyListeners();
       finished = true;
     } catch (e) {
       log.info("userGrantRole $e");
-      KKSnackBar.error(getGlobalCtx(), const Text('grant error'));
+      AppSnackBar.error(getGlobalCtx(), const Text('grant error'));
       finished = false;
     }
     return finished;

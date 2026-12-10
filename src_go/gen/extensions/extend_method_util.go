@@ -7,7 +7,7 @@ import (
 	"google.golang.org/protobuf/reflect/protoreflect"
 )
 
-// MethodDescGetInterceptorTypeList 获取 gRPC 方法上声明的拦截器列表。
+// MethodDescGetInterceptorTypeList returns the interceptor list declared on a gRPC method.
 func MethodDescGetInterceptorTypeList(method protoreflect.MethodDescriptor) []InterceptorType {
 	options := method.Options()
 	if options == nil {

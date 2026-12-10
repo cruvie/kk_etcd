@@ -5,7 +5,7 @@ set -euo pipefail
 root_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 platform="${PLATFORM:-linux/amd64}"
 tag="${TAG:-local}"
-image="${IMAGE:-cruvie/kk_etcd_ui:${tag}}"
+image="${IMAGE:-kk-etcd-ui:${tag}}"
 
 (
   cd "${root_dir}/src_ui"
@@ -20,9 +20,7 @@ args=(
   -f "${root_dir}/src_image/ui/Dockerfile"
 )
 
-if [[ "${PUSH:-false}" == "true" ]]; then
-  args+=(--push)
-elif [[ "${platform}" != *,* ]]; then
+if [[ "${platform}" != *,* ]]; then
   args+=(--load)
 fi
 

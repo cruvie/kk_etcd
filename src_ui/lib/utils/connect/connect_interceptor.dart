@@ -5,7 +5,7 @@ import 'package:kk_etcd/page_routes/router_util.dart';
 import 'package:kk_etcd/utils/tools/tool_navigator.dart';
 import 'package:kk_kit/kk_util/log.dart';
 import 'package:kk_kit/multi_lang/kk_id/id.dart';
-import 'package:kk_kit/kk_widget/kk_snack_bar.dart';
+import 'package:kk_etcd/ui/app_components.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 
 class ConnectAuthInterceptor {
@@ -23,7 +23,7 @@ class ConnectAuthInterceptor {
           return await next(request);
         } on connect.ConnectException catch (error) {
           log.info('Connect error: ${error.code.name} ${error.message}');
-          KKSnackBar.error(
+          AppSnackBar.error(
             getGlobalCtx(),
             Text('${error.code.name} ${error.message}'),
           );

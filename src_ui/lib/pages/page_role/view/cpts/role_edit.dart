@@ -7,10 +7,7 @@ import 'package:kk_etcd/gen/models/pb_role_kk_etcd.pb.dart';
 import 'package:kk_etcd/l10n/l10n.dart';
 import 'package:kk_etcd/pages/page_role/logic/state_role.dart';
 import 'package:kk_etcd/utils/tools/util_permission.dart';
-import 'package:kk_kit/kk_widget/kk_alert_dialog.dart';
-
-import 'package:kk_kit/kk_widget/kk_card.dart';
-import 'package:kk_kit/kk_widget/kk_snack_bar.dart';
+import 'package:kk_etcd/ui/app_components.dart';
 
 class RoleEdit extends ConsumerStatefulWidget {
   const RoleEdit({super.key});
@@ -28,7 +25,7 @@ class _RoleEditState extends ConsumerState<RoleEdit> {
     return Scaffold(
       body: Column(
         children: [
-          KKCard(
+          AppCard(
             padding: const EdgeInsets.all(20),
             child: Row(
               children: [
@@ -36,68 +33,43 @@ class _RoleEditState extends ConsumerState<RoleEdit> {
                 const SizedBox(width: 5),
                 Text(watchRole.currentRole.name),
                 IconButton(
-                    onPressed: () {
-                      if (watchRole.currentRole.name.isEmpty) {
-                        KKSnackBar.warn(
-                            context, const Text('select a role first!'));
-                        return;
-                      }
-                      addPermDialog();
-                    },
-                    icon: const Icon(Icons.add_circle_outline,
-                        color: Colors.blue))
+                  onPressed: () {
+                    if (watchRole.currentRole.name.isEmpty) {
+                      AppSnackBar.warn(
+                        context,
+                        const Text('select a role first!'),
+                      );
+                      return;
+                    }
+                    addPermDialog();
+                  },
+                  icon: const Icon(
+                    Icons.add_circle_outline,
+                    color: Colors.blue,
+                  ),
+                ),
               ],
             ),
           ),
           Expanded(
-              child: ListView(
-                children: [
-                  KKCard(
-                    padding: const EdgeInsets.all(20),
-                    child: DataTable(
-                      columns: <DataColumn>[
-                        DataColumn(
-                          label: Expanded(
-                            child: Text(
-                              lTr(context).key,
-                              style: const TextStyle(
-                                  fontStyle: FontStyle.italic),
-                            ),
-                          ),
-                        ),
-                        DataColumn(
-                          label: Expanded(
-                            child: Text(
-                              lTr(context).rangeEnd,
-                              style: const TextStyle(
-                                  fontStyle: FontStyle.italic),
-                            ),
-                          ),
-                        ),
-                        DataColumn(
-                          label: Expanded(
-                            child: Text(
-                              lTr(context).permission,
-                              style: const TextStyle(
-                                  fontStyle: FontStyle.italic),
-                            ),
-                          ),
-                        ),
-                        DataColumn(
-                          label: Expanded(
-                            child: Text(
-                              lTr(context).action,
-                              style: const TextStyle(
-                                  fontStyle: FontStyle.italic),
-                            ),
-                          ),
-                        ),
-                      ],
-                      rows: assembleData(),
-                    ),
+            child: ListView(
+              children: [
+                AppCard(
+                  padding: const EdgeInsets.all(20),
+                  child: AppDataTable(
+                    columns: <DataColumn>[
+                      DataColumn(label: Text(lTr(context).key)),
+                      DataColumn(label: Text(lTr(context).rangeEnd)),
+                      DataColumn(label: Text(lTr(context).permission)),
+                      DataColumn(label: Text(lTr(context).action)),
+                    ],
+                    rows: assembleData(),
+                    emptyIcon: Icons.rule_outlined,
                   ),
-                ],
-              ))
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -113,32 +85,42 @@ class _RoleEditState extends ConsumerState<RoleEdit> {
           cells: <DataCell>[
             DataCell(Text(element.key)),
             DataCell(Text(element.rangeEnd)),
-            DataCell(Text(UtilPermission.getPermissionType(
-                context, element.permissionType))),
-            DataCell(ElevatedButton(
-              onPressed: () async {
-                bool ok = await readRole
-                    .roleRevokePermission(RoleRevokePermission_Input(
-                  name: watchRole.currentRole.name,
-                  key: element.key,
-                  rangeEnd: element.rangeEnd,
-                ));
-                if (ok) {
-                  watchRole.currentRole.perms.removeWhere((e) {
-                    return e.key == element.key &&
-                        e.rangeEnd == element.rangeEnd;
-                  });
-                  readRole.setCurrentRole(PBRole(
-                    name: watchRole.currentRole.name,
-                    perms: watchRole.currentRole.perms,
-                  ));
-                }
-              },
-              child: Text(
-                lTr(context).delete,
-                style: const TextStyle(color: Colors.red),
+            DataCell(
+              Text(
+                UtilPermission.getPermissionType(
+                  context,
+                  element.permissionType,
+                ),
               ),
-            )),
+            ),
+            DataCell(
+              AppTableAction(
+                label: lTr(context).delete,
+                icon: Icons.delete_outline,
+                danger: true,
+                onPressed: () async {
+                  bool ok = await readRole.roleRevokePermission(
+                    RoleRevokePermission_Input(
+                      name: watchRole.currentRole.name,
+                      key: element.key,
+                      rangeEnd: element.rangeEnd,
+                    ),
+                  );
+                  if (ok) {
+                    watchRole.currentRole.perms.removeWhere((e) {
+                      return e.key == element.key &&
+                          e.rangeEnd == element.rangeEnd;
+                    });
+                    readRole.setCurrentRole(
+                      PBRole(
+                        name: watchRole.currentRole.name,
+                        perms: watchRole.currentRole.perms,
+                      ),
+                    );
+                  }
+                },
+              ),
+            ),
           ],
         ),
       );
@@ -155,18 +137,18 @@ class _RoleEditState extends ConsumerState<RoleEdit> {
     var readRole = ref.read(roleProvider.notifier);
     var watchRole = ref.watch(roleProvider);
     PBPermission inputPerm = PBPermission();
-    kKShowDialog(
+    showAppDialog(
       context,
       StatefulBuilder(
         builder: (BuildContext context, StateSetter setState) {
-          // 你的Dialog内容，这里可以使用setState
-          return KKAlertDialog(
+          // Dialog content can update local state through setState.
+          return AppAlertDialog(
             title: null,
             content: Form(
               key: formKey,
               child: Column(
                 children: [
-                  KKCard(
+                  AppCard(
                     padding: const EdgeInsets.all(20),
                     child: TextFormField(
                       initialValue: watchRole.currentRole.name,
@@ -179,13 +161,11 @@ class _RoleEditState extends ConsumerState<RoleEdit> {
                       minLines: 1,
                     ),
                   ),
-                  KKCard(
+                  AppCard(
                     padding: const EdgeInsets.all(20),
                     child: TextFormField(
                       keyboardType: TextInputType.multiline,
-                      decoration: InputDecoration(
-                        icon: Text(lTr(context).key),
-                      ),
+                      decoration: InputDecoration(icon: Text(lTr(context).key)),
                       maxLines: 10,
                       minLines: 1,
                       validator: (String? value) {
@@ -199,7 +179,7 @@ class _RoleEditState extends ConsumerState<RoleEdit> {
                       },
                     ),
                   ),
-                  KKCard(
+                  AppCard(
                     padding: const EdgeInsets.all(20),
                     child: TextFormField(
                       keyboardType: TextInputType.multiline,
@@ -213,11 +193,12 @@ class _RoleEditState extends ConsumerState<RoleEdit> {
                       },
                     ),
                   ),
-                  KKCard(
+                  AppCard(
                     padding: const EdgeInsets.all(20),
-                    child: Row(children: [
-                      Text(lTr(context).permission),
-                      Flexible(
+                    child: Row(
+                      children: [
+                        Text(lTr(context).permission),
+                        Flexible(
                           child: RadioGroup<int>(
                             groupValue: inputPerm.permissionType,
                             onChanged: (value) {
@@ -225,22 +206,26 @@ class _RoleEditState extends ConsumerState<RoleEdit> {
                                 inputPerm.permissionType = value!;
                               });
                             },
-                            child: Column(children: [
-                              RadioListTile(
-                                title: Text(lTr(context).read),
-                                value: permissionREAD,
-                              ),
-                              RadioListTile(
-                                title: Text(lTr(context).write),
-                                value: permissionWRITE,
-                              ),
-                              RadioListTile(
-                                title: Text(lTr(context).readWrite),
-                                value: permissionREADWRITE,
-                              ),
-                            ]),
-                          )),
-                    ]),
+                            child: Column(
+                              children: [
+                                RadioListTile(
+                                  title: Text(lTr(context).read),
+                                  value: permissionREAD,
+                                ),
+                                RadioListTile(
+                                  title: Text(lTr(context).write),
+                                  value: permissionWRITE,
+                                ),
+                                RadioListTile(
+                                  title: Text(lTr(context).readWrite),
+                                  value: permissionREADWRITE,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -255,10 +240,12 @@ class _RoleEditState extends ConsumerState<RoleEdit> {
                 );
                 if (ok) {
                   watchRole.currentRole.perms.add(inputPerm);
-                  readRole.setCurrentRole(PBRole(
-                    name: watchRole.currentRole.name,
-                    perms: watchRole.currentRole.perms,
-                  ));
+                  readRole.setCurrentRole(
+                    PBRole(
+                      name: watchRole.currentRole.name,
+                      perms: watchRole.currentRole.perms,
+                    ),
+                  );
                   return Future.value(true);
                 }
               }

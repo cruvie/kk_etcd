@@ -4,15 +4,14 @@ import 'package:kk_etcd/utils/tools/local_storage.dart';
 class RouterPath {
   static late String pageInit;
 
-  ///page_init
+  /// Initializes the first route.
   static Future<void> init() async {
-    /// 准备个人信息
-    //获取当前用户信息，目的 1 获取信息 2 保证WebSocketSet连接成功和失败重连有token判断依据
+    // Load the current user before initializing routes. This also ensures reconnects can use credentials.
     bool userOK = await GlobalTool.loadLoginUser();
     bool addrOK =
         LSServiceAddr.getHost() != null && LSServiceAddr.getPort() != 0;
 
-    ///未登陆无需初始化 todo 在路由中控制
+    // Unauthenticated users do not require further initialization; route guards handle the rest.
     if (userOK && addrOK) {
       pageInit = pageHome;
     } else {

@@ -7,7 +7,7 @@ func (x *Api) Service(stage *kk_stage.Stage) (string, error) {
 	defer span.End()
 
 	//https://etcd.io/docs/v3.5/op-guide/recovery/
-	// 执行etcdctl命令来恢复etcd数据
+	// Run the etcdctl command to restore etcd data.
 	//cmd := exec.Command("etcdctl", "snapshot", "restore", "/path/to/snapshot.db", "--name", "my-etcd")
 	//err = cmd.Run()
 	//if err != nil {

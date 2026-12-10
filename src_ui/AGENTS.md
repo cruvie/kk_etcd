@@ -1,7 +1,8 @@
-# Flutter 规则
+# Flutter Rules
 
-- 继承根 AGENTS.md；本目录保留现有 Flutter 客户端、Riverpod 状态逻辑、ConnectRPC 请求和平台工程。
-- 不把 Flutter 改写成其他前端框架；目录迁移后保持包名、导入路径和业务行为不变。
-- 说明性注释使用中文；Riverpod 和本地化生成文件保持生成器原始输出。
-- 协议源位于 `src_proto`，生成后的 Dart 协议模型与 Connect 客户端写入本包 `lib/gen/`，以 `package:kk_etcd/gen/...` 引用。
-- 修改后运行 `just lint`、`just test`；Web 构建使用 `just build-web`。
+- Inherit the root `AGENTS.md`. This directory contains the existing Flutter client, Riverpod state logic, ConnectRPC requests, and platform projects.
+- Do not replace Flutter with another frontend framework. Preserve the package name, import paths, and business behavior after directory migrations.
+- Write explanatory comments in English. Keep Riverpod and localization generated files exactly as emitted by their generators.
+- Protocol sources are in `src_proto`. Generated Dart protocol models and Connect clients are written to this package's `lib/gen/` directory and imported through `package:kk_etcd/gen/...`.
+- After changes, run `just ui lint` and `just ui test` from the repository root. Use `just ui build-web` for web builds.
+- Common local commands are `just ui pub-get`, `just ui run`, `just ui build-web`, and `just ui fix`. Protocol changes still require `just proto generate` from the repository root.

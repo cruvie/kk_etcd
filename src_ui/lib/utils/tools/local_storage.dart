@@ -60,8 +60,7 @@ class LSServiceAddr {
   }
 
   static Future<bool> exists() async {
-    return await KKSp.containsKey(_keyHost) &&
-        await KKSp.containsKey(_keyPort);
+    return await KKSp.containsKey(_keyHost) && await KKSp.containsKey(_keyPort);
   }
 
   static Future<void> remove() {

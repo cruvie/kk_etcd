@@ -1,6 +1,6 @@
 package models
 
-// 本文件是生成模型的手写兼容辅助，不随协议生成覆盖。
+// This file contains hand-written compatibility helpers for generated models and is not overwritten by protocol generation.
 
 import (
 	"errors"

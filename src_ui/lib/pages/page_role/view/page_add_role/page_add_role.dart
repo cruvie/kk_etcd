@@ -3,8 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kk_etcd/l10n/l10n.dart';
 import 'package:kk_etcd/pages/page_role/logic/state_role.dart';
 
-import 'package:kk_kit/kk_widget/kk_card.dart';
-import 'package:kk_kit/kk_widget/kk_snack_bar.dart';
+import 'package:kk_etcd/ui/app_components.dart';
 
 class PageAddRole extends ConsumerStatefulWidget {
   const PageAddRole({super.key});
@@ -26,14 +25,12 @@ class _PageAddRoleState extends ConsumerState<PageAddRole> {
         key: formKey,
         child: ListView(
           children: [
-            KKCard(
+            AppCard(
               padding: const EdgeInsets.all(20),
               child: TextFormField(
                 controller: nameController,
                 keyboardType: TextInputType.multiline,
-                decoration: InputDecoration(
-                  icon: Text(lTr(context).role),
-                ),
+                decoration: InputDecoration(icon: Text(lTr(context).role)),
                 maxLines: 10,
                 minLines: 1,
               ),
@@ -43,21 +40,20 @@ class _PageAddRoleState extends ConsumerState<PageAddRole> {
               child: ElevatedButton(
                 onPressed: () async {
                   if (formKey.currentState!.validate()) {
-                    bool success =
-                    await readRole.roleAdd(nameController.text);
+                    bool success = await readRole.roleAdd(nameController.text);
                     if (context.mounted) {
                       if (success) {
-                        KKSnackBar.ok(context, const Text("add succeed"));
+                        AppSnackBar.ok(context, const Text("add succeed"));
                         nameController.clear();
                       } else {
-                        KKSnackBar.error(context, const Text("add failed"));
+                        AppSnackBar.error(context, const Text("add failed"));
                       }
                     }
                   }
                 },
                 child: Text(lTr(context).buttonSave),
               ),
-            )
+            ),
           ],
         ),
       ),

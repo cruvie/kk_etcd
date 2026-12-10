@@ -11,7 +11,7 @@ import (
 	"github.com/cruvie/kk_etcd/src_go/internal/utils/grpcctx"
 )
 
-// Controller 是 Connect 与 SDK 共用的业务处理器接口。
+// Controller is the business handler interface shared by Connect and the SDK.
 type Controller[inT, outT any] interface {
 	SetInput(*inT)
 	CheckPermission(*kk_stage.Stage) error
@@ -19,7 +19,7 @@ type Controller[inT, outT any] interface {
 	Handler(*kk_stage.Stage) (outT, error)
 }
 
-// DefaultApi 提供业务处理器默认的权限和参数检查。
+// DefaultApi provides default permission and parameter checks for business handlers.
 type DefaultApi[inT any] struct {
 	In *inT
 }
@@ -40,7 +40,7 @@ func (x *DefaultApi[inT]) CheckInput(_ *kk_stage.Stage) error {
 	return nil
 }
 
-// Handler 执行 Connect 请求的业务处理链。
+// Handler executes the business processing chain for a Connect request.
 func Handler[inT, outT any, ctlT Controller[inT, outT]](
 	ctx context.Context,
 	input *inT,

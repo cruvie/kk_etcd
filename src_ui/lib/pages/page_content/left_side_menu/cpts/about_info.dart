@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:kk_etcd/l10n/l10n.dart';
-import 'package:kk_kit/kk_widget/kk_card.dart';
+import 'package:kk_etcd/ui/app_components.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -24,14 +24,11 @@ void aboutInfo(BuildContext context) {
     builder: (BuildContext context) {
       return Container(
         padding: const EdgeInsets.only(bottom: 10),
-        height: MediaQuery
-            .of(context)
-            .size
-            .height * 0.6,
+        height: MediaQuery.of(context).size.height * 0.6,
         child: ListView(
           children: [
             Center(
-              child: KKCard(
+              child: AppCard(
                 margin: const EdgeInsets.all(10),
                 padding: const EdgeInsets.all(20),
                 child: Column(
@@ -53,13 +50,15 @@ void aboutInfo(BuildContext context) {
               ),
             ),
             Center(
-              child: KKCard(
+              child: AppCard(
                 margin: const EdgeInsets.fromLTRB(10, 0, 10, 10),
                 padding: const EdgeInsets.all(10),
                 child: Column(
                   children: [
-                    Text(lTr(context).donate,
-                        style: const TextStyle(fontSize: 20)),
+                    Text(
+                      lTr(context).donate,
+                      style: const TextStyle(fontSize: 20),
+                    ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
@@ -70,7 +69,7 @@ void aboutInfo(BuildContext context) {
                               'lib/assets/pay/alipay.png',
                               width: 200,
                               height: 200,
-                            )
+                            ),
                           ],
                         ),
                         Column(
@@ -80,11 +79,11 @@ void aboutInfo(BuildContext context) {
                               'lib/assets/pay/wechat.png',
                               width: 200,
                               height: 200,
-                            )
+                            ),
                           ],
                         ),
                       ],
-                    )
+                    ),
                   ],
                 ),
               ),

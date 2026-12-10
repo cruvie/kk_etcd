@@ -18,18 +18,18 @@ type stageContextKey struct{}
 
 const interceptorTypeKey = "interceptorTypeKey"
 
-// SetStage 将本次请求的 Stage 写入 context。
+// SetStage stores the Stage for the current request in the context.
 func SetStage(ctx context.Context, stage *kk_stage.Stage) context.Context {
 	return context.WithValue(ctx, stageContextKey{}, stage)
 }
 
-// GetStage 从 context 获取本次请求的 Stage。
+// GetStage returns the Stage for the current request from the context.
 func GetStage(ctx context.Context) *kk_stage.Stage {
 	stage, _ := ctx.Value(stageContextKey{}).(*kk_stage.Stage)
 	return stage
 }
 
-// UnaryStage 创建请求 Stage，并记录 RPC 方法上声明的拦截器类型。
+// UnaryStage creates the request Stage and records the interceptor types declared on the RPC method.
 func UnaryStage() grpc.UnaryServerInterceptor {
 	return func(ctx context.Context, req any, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (any, error) {
 		ctx, err := WithStage(ctx, info.FullMethod)
@@ -40,7 +40,7 @@ func UnaryStage() grpc.UnaryServerInterceptor {
 	}
 }
 
-// WithStage 根据 RPC 方法描述符创建请求 Stage。
+// WithStage creates a request Stage from the RPC method descriptor.
 func WithStage(ctx context.Context, procedure string) (context.Context, error) {
 	methodDesc := findMethodDescriptor(procedure)
 	if methodDesc == nil {
@@ -65,7 +65,7 @@ func findMethodDescriptor(fullMethod string) protoreflect.MethodDescriptor {
 	return methodDesc
 }
 
-// GetInterceptorTypeListFromStage 获取请求 Stage 中的拦截器类型列表。
+// GetInterceptorTypeListFromStage returns the interceptor type list stored in the request Stage.
 func GetInterceptorTypeListFromStage(stage *kk_stage.Stage) ([]kk_protobuf.InterceptorType, error) {
 	if stage == nil {
 		return nil, status.Error(codes.NotFound, "kk_grpc stage not found")

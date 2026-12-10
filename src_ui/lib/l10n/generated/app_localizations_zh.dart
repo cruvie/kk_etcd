@@ -208,4 +208,64 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get clearLocalData => '清空本地数据';
+
+  @override
+  String get workspace => '工作区';
+
+  @override
+  String get operations => '运维管理';
+
+  @override
+  String get accessControl => '访问控制';
+
+  @override
+  String get connected => '已连接';
+
+  @override
+  String get workspaceSubtitle => '在一个清晰的工作区中管理 etcd 集群';
+
+  @override
+  String get loginEyebrow => 'ETCD 运维控制台';
+
+  @override
+  String get loginHeadline => '更清晰、更高效的 etcd 管理体验。';
+
+  @override
+  String get loginDescription => '在一个工作区中管理服务发现、键值、访问控制与备份。';
+
+  @override
+  String get loginCardTitle => '欢迎回来';
+
+  @override
+  String get loginCardSubtitle => '连接 etcd 集群后继续操作。';
+
+  @override
+  String get serverPort => '端口';
+
+  @override
+  String get secureAccess => '安全访问';
+
+  @override
+  String get realTimeControl => '实时控制';
+
+  @override
+  String get unifiedWorkspace => '统一工作台';
+
+  @override
+  String get language => '语言';
+
+  @override
+  String get refresh => '刷新';
+
+  @override
+  String get noData => '暂无数据';
+
+  @override
+  String get running => '运行中';
+
+  @override
+  String get stopped => '已停止';
+
+  @override
+  String get unknown => '未知';
 }

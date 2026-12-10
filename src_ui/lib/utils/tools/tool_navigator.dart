@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:kk_etcd/page_routes/router_path.dart';
 import 'package:kk_etcd/page_routes/router_util.dart';
 
-//对于普通组件页面，使用Navigator.push不使用GoRouter 不方便传递参数
+// Regular widget pages use Navigator.push because GoRouter makes argument passing cumbersome.
 class ToolNavigator {
   static void toPageLogin() {
     if (getCurrentRoute() == RouterPath.pageLogin) {
@@ -22,7 +22,7 @@ class ToolNavigator {
   }
 
   static void unFocus(BuildContext context) {
-    //导航到新页面，先取消当前页面输入框焦点（如果有输入框）
+    // Clear focus from the current page before navigating.
     FocusScope.of(context).unfocus();
   }
 }

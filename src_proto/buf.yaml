@@ -5,7 +5,7 @@ lint:
   use:
     - STANDARD
   except:
-    # 旧协议已经发布，文件名、字段名、枚举名和 go_package 必须保持兼容。
+    # The legacy protocol has been released; file names, field names, enum names, and go_package must remain compatible.
     - FIELD_LOWER_SNAKE_CASE
     - FILE_LOWER_SNAKE_CASE
     - PACKAGE_SAME_DIRECTORY

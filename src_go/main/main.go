@@ -19,7 +19,7 @@ import (
 )
 
 func main() {
-	configPath := flag.String("config", "", "配置文件的路径，默认读取 internal/config/config.yml")
+	configPath := flag.String("config", "", "path to the configuration file; defaults to internal/config/config.yml")
 	flag.Parse()
 	config.InitConfig(*configPath)
 

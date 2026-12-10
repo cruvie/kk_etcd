@@ -20,7 +20,13 @@ services:
     restart: unless-stopped
 
   kk-etcd-go:
-    image: cruvie/kk_etcd_go:latest
+    build:
+      context: ..
+      dockerfile: src_image/go/Dockerfile
+      args:
+        GOVERSION: 1.27.0
+    image: kk-etcd-go:local
+    pull_policy: never
     command: ["--config", "/app/config/config.yml"]
     ports:
       - "2333:2333"
@@ -35,7 +41,11 @@ services:
     restart: unless-stopped
 
   kk-etcd-ui:
-    image: cruvie/kk_etcd_ui:latest
+    build:
+      context: ..
+      dockerfile: src_image/ui/Dockerfile
+    image: kk-etcd-ui:local
+    pull_policy: never
     ports:
       - "2334:80"
     depends_on:

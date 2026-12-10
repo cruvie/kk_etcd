@@ -15,7 +15,7 @@ import (
 	"google.golang.org/grpc/metadata"
 )
 
-// ConnectStage 为每个 Connect 请求创建 Stage。
+// ConnectStage creates a Stage for each Connect request.
 func ConnectStage() connect.ServerInterceptor {
 	return func(next connect.ServerFunc) connect.ServerFunc {
 		return func(ctx context.Context, spec connect.Spec, stream connect.ServerStream) error {
@@ -25,7 +25,7 @@ func ConnectStage() connect.ServerInterceptor {
 					traceID = headerTraceID
 				}
 			}
-			// 兼容仍从 gRPC incoming metadata 读取 TraceId 的 Stage 实现。
+			// Keep compatibility with Stage implementations that read TraceId from incoming gRPC metadata.
 			ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(kk_stage.TraceIdKey, traceID))
 			newCtx, err := grpcctx.WithStage(ctx, spec.Procedure)
 			if err != nil {
@@ -36,7 +36,7 @@ func ConnectStage() connect.ServerInterceptor {
 	}
 }
 
-// ConnectEtcdClient 根据方法上的鉴权标记创建当前请求的 etcd 客户端。
+// ConnectEtcdClient creates the etcd client for the current request based on the method auth marker.
 func ConnectEtcdClient() connect.ServerInterceptor {
 	return func(next connect.ServerFunc) connect.ServerFunc {
 		return func(ctx context.Context, spec connect.Spec, stream connect.ServerStream) error {
@@ -76,7 +76,7 @@ func ConnectEtcdClient() connect.ServerInterceptor {
 	}
 }
 
-// ConnectRecovery 将 panic 转换为 Connect 内部错误。
+// ConnectRecovery converts panics into Connect internal errors.
 func ConnectRecovery() connect.ServerInterceptor {
 	return func(next connect.ServerFunc) connect.ServerFunc {
 		return func(ctx context.Context, spec connect.Spec, stream connect.ServerStream) (err error) {

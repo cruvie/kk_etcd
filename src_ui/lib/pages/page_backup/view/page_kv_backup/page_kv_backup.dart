@@ -8,8 +8,8 @@ import 'package:kk_etcd/gen/services/backup/AllKVsRestore.pb.dart';
 import 'package:kk_etcd/l10n/l10n.dart';
 import 'package:kk_etcd/pages/page_backup/logic/state_backup.dart';
 import 'package:kk_kit/kk_file/io.dart'
-if (dart.library.html) 'package:kk_kit/kk_file/web.dart';
-import 'package:kk_kit/kk_widget/kk_card.dart';
+    if (dart.library.html) 'package:kk_kit/kk_file/web.dart';
+import 'package:kk_etcd/ui/app_components.dart';
 
 class PageKVBackup extends ConsumerStatefulWidget {
   const PageKVBackup({super.key});
@@ -30,11 +30,15 @@ class _PageKVBackupState extends ConsumerState<PageKVBackup> {
           const Padding(padding: EdgeInsets.only(top: 20)),
           ElevatedButton(
             onPressed: () async {
-              AllKVsBackup_Output response =
-              await readBackup.allKVsBackup(AllKVsBackup_Input());
+              AllKVsBackup_Output response = await readBackup.allKVsBackup(
+                AllKVsBackup_Input(),
+              );
               if (context.mounted) {
                 KKDownload.savaFile(
-                    context, response.name, Uint8List.fromList(response.file));
+                  context,
+                  response.name,
+                  Uint8List.fromList(response.file),
+                );
               }
             },
             child: Text(lTr(context).allKVsBackup),
@@ -42,26 +46,27 @@ class _PageKVBackupState extends ConsumerState<PageKVBackup> {
           Row(
             children: [
               ElevatedButton(
-                  onPressed: () async {
-                    await pickFile();
-                    if (file != null) {
-                      //read file
-                      allKVsRestoreInfo = await file!.readAsString();
-                      if (context.mounted) {
-                        await readBackup.allKVsRestore(AllKVsRestore_Input(
-                          file: allKVsRestoreInfo.codeUnits,
-                        ));
-                      }
-                      setState(() {});
+                onPressed: () async {
+                  await pickFile();
+                  if (file != null) {
+                    //read file
+                    allKVsRestoreInfo = await file!.readAsString();
+                    if (context.mounted) {
+                      await readBackup.allKVsRestore(
+                        AllKVsRestore_Input(file: allKVsRestoreInfo.codeUnits),
+                      );
                     }
-                  },
-                  child: Text(lTr(context).allKVsRestore)),
+                    setState(() {});
+                  }
+                },
+                child: Text(lTr(context).allKVsRestore),
+              ),
               Expanded(
-                child: KKCard(
+                child: AppCard(
                   padding: const EdgeInsets.all(20),
                   child: Text(allKVsRestoreInfo),
                 ),
-              )
+              ),
             ],
           ),
         ],
@@ -72,9 +77,7 @@ class _PageKVBackupState extends ConsumerState<PageKVBackup> {
   XFile? file;
 
   Future<void> pickFile() async {
-    const XTypeGroup typeGroup = XTypeGroup(
-      extensions: <String>['json'],
-    );
+    const XTypeGroup typeGroup = XTypeGroup(extensions: <String>['json']);
     file = await openFile(acceptedTypeGroups: <XTypeGroup>[typeGroup]);
     // log.info(file);
   }

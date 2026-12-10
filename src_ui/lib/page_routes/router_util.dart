@@ -11,7 +11,6 @@ import 'package:kk_etcd/pages/page_service/view/page_service.dart';
 import 'package:kk_etcd/pages/page_user/view/page_add_user/page_add_user.dart';
 import 'package:kk_etcd/pages/page_user/view/page_user.dart';
 
-
 List<Widget> allPages = [
   const PageService(),
   const PageKV(),

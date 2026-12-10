@@ -14,7 +14,7 @@ import (
 
 var hub *serverHub
 
-// todo 服务在删除时正在检查会有并发问题，检查后可能又被重新注册
+// TODO: deleting a service while its health check is running can race with re-registration.
 var hubLock sync.RWMutex //nolint
 
 type serverHub struct {

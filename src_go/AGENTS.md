@@ -1,8 +1,10 @@
-# Go 规则
+# Go Rules
 
-- 继承根 AGENTS.md；本目录保存 Go 源码，唯一 `go.mod` 与 `go.sum` 位于仓库根目录，不增加其他 Go 模块、`replace` 或 `go.work`。
-- 保留现有 ConnectRPC v2 服务与 SDK 入口；协议源位于 `src_proto`，Go 生成文件统一维护在 `gen/`。
-- gRPC Stage 上下文和拦截器类型解析由 `internal/utils/grpcctx` 与 `gen/extensions` 本地维护，不引用已删除的 `kk_go_kit/kk_grpc/interceptor`。
-- 生成代码保留生成器原始输出，不手改；手写说明性注释使用中文。
-- 配置和真实凭据不得提交或输出；测试不得触碰真实 etcd 数据。
-- 修改手写代码后优先运行 `go test -run '^$' ./...` 验证编译，再按需要运行完整 `go test ./...` 与 `just lint`。
+- Inherit the root `AGENTS.md`. This directory contains Go source code. The only `go.mod` and `go.sum` files are at the repository root; do not add other Go modules, `replace` directives, or a `go.work` file.
+- Preserve the existing ConnectRPC v2 services and SDK entry points. Protocol sources are in `src_proto`, and generated Go files are maintained in `gen/`.
+- gRPC Stage context and interceptor type resolution are maintained locally in `internal/utils/grpcctx` and `gen/extensions`. Do not reintroduce `kk_go_kit/kk_grpc/interceptor`.
+- Keep generated code exactly as emitted by the generator and do not edit it manually. Write hand-written explanatory comments in English.
+- Do not commit or print configuration secrets or real credentials. Tests must not touch real etcd data.
+- After changing hand-written code, first run `go test -run '^$' ./...` to verify compilation, then run the full `go test ./...` and `just lint` as needed.
+- Run the server from the repository root with `just go run`. By default it reads `src_go/internal/config/config.yml`; use `go run ./main --config /path/to/config.yml` or set `KK_ETCD_CONFIG=/path/to/config.yml` when starting from this directory with a different file.
+- Code in `internal/service_housekeeper` must use `internal_client.GlobalStage` only.

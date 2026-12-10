@@ -4,11 +4,11 @@ default:
     @just --list
 
 build-go:
-    docker buildx build --load --build-arg GOVERSION=1.27.0 -f go/Dockerfile -t cruvie/kk_etcd_go:local ..
+    docker buildx build --load --build-arg GOVERSION=1.27.0 -f go/Dockerfile -t kk-etcd-go:local ..
 
 build-ui:
     cd ../src_ui && flutter pub get && flutter build web --release
-    docker buildx build --load -f ui/Dockerfile -t cruvie/kk_etcd_ui:local ..
+    docker buildx build --load -f ui/Dockerfile -t kk-etcd-ui:local ..
 
 build: build-go build-ui
 

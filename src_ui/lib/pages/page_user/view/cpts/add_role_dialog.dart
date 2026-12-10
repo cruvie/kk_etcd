@@ -29,51 +29,51 @@ class _AddRoleDialogState extends ConsumerState<AddRoleDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       content: Wrap(
-        alignment: WrapAlignment.start, // 设置左对齐
-        children: ref
-            .watch(roleProvider)
-            .pbListRole
-            .list
-            .map((PBRole value) {
+        alignment: WrapAlignment.start,
+        children: ref.watch(roleProvider).pbListRole.list.map((PBRole value) {
           return Row(
-            mainAxisSize: MainAxisSize.min, // 设置行宽度为尽可能小
+            mainAxisSize: MainAxisSize.min,
             children: [
               Checkbox(
                 value: widget.roles.contains(value.name),
                 onChanged: (bool? isChecked) {
                   setState(() {
                     if (isChecked != null && isChecked) {
-                      widget.roles.add(value.name); // 将选中的值添加到列表中
+                      widget.roles.add(value.name);
                     } else {
-                      widget.roles.remove(value.name); // 如果取消选中，则从列表中移除
+                      widget.roles.remove(value.name);
                     }
                   });
                 },
               ),
               Text(value.name),
-              const SizedBox(width: 20), // 添加间距
+              const SizedBox(width: 20),
             ],
           );
         }).toList(),
       ),
       actions: [
         OutlinedButton(
-            onPressed: () {
-              context.pop();
-            },
-            child: Text(lTr(context).buttonCancel)),
+          onPressed: () {
+            context.pop();
+          },
+          child: Text(lTr(context).buttonCancel),
+        ),
         ElevatedButton(
-            onPressed: () {
-              if (widget.userName.isEmpty) return;
-              ref.read(userProvider.notifier).userGrantRole(
-                UserGrantRole_Input(
-                  userName: widget.userName,
-                  roles: widget.roles,
-                ),
-              );
-              context.pop();
-            },
-            child: Text(lTr(context).buttonOK)),
+          onPressed: () {
+            if (widget.userName.isEmpty) return;
+            ref
+                .read(userProvider.notifier)
+                .userGrantRole(
+                  UserGrantRole_Input(
+                    userName: widget.userName,
+                    roles: widget.roles,
+                  ),
+                );
+            context.pop();
+          },
+          child: Text(lTr(context).buttonOK),
+        ),
       ],
     );
   }

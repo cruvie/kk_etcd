@@ -11,7 +11,7 @@ COPY go.mod go.sum ./
 COPY src_go/ ./src_go/
 RUN go build -trimpath -ldflags='-s -w' -o /out/kk-etcd ./src_go/main
 
-# 复用官方 etcd 镜像中的 etcdutl，供快照和恢复能力调用。
+# Reuse etcdutl from the official etcd image for snapshot and restore operations.
 FROM quay.io/coreos/etcd:v3.6.0 AS etcd
 
 FROM alpine:3.22

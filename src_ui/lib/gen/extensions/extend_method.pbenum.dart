@@ -18,11 +18,11 @@ class InterceptorType extends $pb.ProtobufEnum {
   static const InterceptorType INTERCEPTOR_TYPE_UNSPECIFIED = InterceptorType._(
       0, _omitEnumNames ? '' : 'INTERCEPTOR_TYPE_UNSPECIFIED');
 
-  /// 认证拦截器
+  /// Authentication interceptor.
   static const InterceptorType INTERCEPTOR_TYPE_AUTH =
       InterceptorType._(1, _omitEnumNames ? '' : 'INTERCEPTOR_TYPE_AUTH');
 
-  /// 内部调用拦截器
+  /// Internal-only interceptor.
   static const InterceptorType INTERCEPTOR_TYPE_INTERNAL_ONLY =
       InterceptorType._(
           2, _omitEnumNames ? '' : 'INTERCEPTOR_TYPE_INTERNAL_ONLY');

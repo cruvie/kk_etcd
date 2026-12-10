@@ -5,6 +5,7 @@ import 'package:kk_etcd/gen/models/pb_user_kk_etcd.pb.dart';
 
 import 'package:kk_etcd/l10n/l10n.dart';
 import 'package:kk_etcd/pages/page_user/logic/state_user.dart';
+import 'package:kk_etcd/ui/app_components.dart';
 
 import 'cpts/add_role_dialog.dart';
 
@@ -26,8 +27,6 @@ class _PageUserState extends ConsumerState<PageUser> {
     await ref.read(userProvider.notifier).userList();
   }
 
-  final ScrollController _scrollController = ScrollController();
-
   @override
   Widget build(BuildContext context) {
     ref.read(userProvider.notifier);
@@ -39,107 +38,63 @@ class _PageUserState extends ConsumerState<PageUser> {
         onPressed: initData,
         child: const Icon(Icons.refresh_outlined),
       ),
-      body: Row(
-        children: [
-          Expanded(
-            flex: 3,
-            child: ListView(
-              children: [
-                Scrollbar(
-                  controller: _scrollController,
-                  child: SingleChildScrollView(
-                    controller: _scrollController,
-                    scrollDirection: Axis.horizontal,
-                    child: DataTable(
-                      columns: <DataColumn>[
-                        DataColumn(
-                          label: Expanded(
-                            child: Text(
-                              lTr(context).name,
-                              style:
-                              const TextStyle(fontStyle: FontStyle.italic),
-                            ),
-                          ),
-                        ),
-                        DataColumn(
-                          label: Expanded(
-                            child: Text(
-                              lTr(context).role,
-                              style:
-                              const TextStyle(fontStyle: FontStyle.italic),
-                            ),
-                          ),
-                        ),
-                        DataColumn(
-                          label: Expanded(
-                            child: Text(
-                              lTr(context).action,
-                              style:
-                              const TextStyle(fontStyle: FontStyle.italic),
-                            ),
-                          ),
-                        ),
-                      ],
-                      rows: assembleData(),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+      body: SelectionArea(
+        child: AppDataTable(
+          columns: <DataColumn>[
+            DataColumn(label: Text(lTr(context).name)),
+            DataColumn(label: Text(lTr(context).role)),
+            DataColumn(label: Text(lTr(context).action)),
+          ],
+          rows: assembleData(),
+          emptyIcon: Icons.group_off_outlined,
+        ),
       ),
     );
   }
 
   List<DataRow> assembleData() {
     List<DataRow> userDataRows = [];
-    for (PBUser element in ref
-        .watch(userProvider)
-        .pbListUser
-        .listUser) {
+    for (PBUser element in ref.watch(userProvider).pbListUser.listUser) {
       userDataRows.add(
         DataRow(
           cells: <DataCell>[
             DataCell(Text(element.userName)),
             DataCell(
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Text(element.roles.toString()),
+                  for (final role in element.roles) AppTag(label: role),
                   IconButton(
-                      onPressed: () {
-                        showDialog(
-                          context: context,
-                          builder: (BuildContext context) {
-                            return AddRoleDialog(
-                                userName: element.userName,
-                                roles: List.from(element.roles));
-                          },
-                        );
-                      },
-                      icon: const Icon(Icons.add_circle_outline,
-                          color: Colors.blue))
+                    onPressed: () {
+                      showDialog(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return AddRoleDialog(
+                            userName: element.userName,
+                            roles: List.from(element.roles),
+                          );
+                        },
+                      );
+                    },
+                    icon: const Icon(Icons.add_circle_outline, size: 19),
+                  ),
                 ],
               ),
             ),
-            DataCell(Row(
-              children: [
-                ElevatedButton(
-                  onPressed: () {
-                    ref.read(userProvider.notifier).userDelete(
-                      UserDelete_Input(
-                        userName: element.userName,
-                      ),
-                    );
-                  },
-                  child: Text(
-                    lTr(context).delete,
-                    style: const TextStyle(color: Colors.red),
-                  ),
-                )
-              ],
-            )),
+            DataCell(
+              AppTableAction(
+                label: lTr(context).delete,
+                icon: Icons.delete_outline,
+                danger: true,
+                onPressed: () {
+                  ref
+                      .read(userProvider.notifier)
+                      .userDelete(UserDelete_Input(userName: element.userName));
+                },
+              ),
+            ),
           ],
         ),
       );

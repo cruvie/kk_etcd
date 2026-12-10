@@ -496,6 +496,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear local data'**
   String get clearLocalData;
+
+  /// No description provided for @workspace.
+  ///
+  /// In en, this message translates to:
+  /// **'Workspace'**
+  String get workspace;
+
+  /// No description provided for @operations.
+  ///
+  /// In en, this message translates to:
+  /// **'Operations'**
+  String get operations;
+
+  /// No description provided for @accessControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Access Control'**
+  String get accessControl;
+
+  /// No description provided for @connected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get connected;
+
+  /// No description provided for @workspaceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your etcd cluster from one focused workspace'**
+  String get workspaceSubtitle;
+
+  /// No description provided for @loginEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'ETCD OPERATIONS'**
+  String get loginEyebrow;
+
+  /// No description provided for @loginHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'A calmer way to operate etcd.'**
+  String get loginHeadline;
+
+  /// No description provided for @loginDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage services, keys, access control and backups from one focused workspace.'**
+  String get loginDescription;
+
+  /// No description provided for @loginCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get loginCardTitle;
+
+  /// No description provided for @loginCardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to your etcd cluster to continue.'**
+  String get loginCardSubtitle;
+
+  /// No description provided for @serverPort.
+  ///
+  /// In en, this message translates to:
+  /// **'Port'**
+  String get serverPort;
+
+  /// No description provided for @secureAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure access'**
+  String get secureAccess;
+
+  /// No description provided for @realTimeControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Real-time control'**
+  String get realTimeControl;
+
+  /// No description provided for @unifiedWorkspace.
+  ///
+  /// In en, this message translates to:
+  /// **'Unified workspace'**
+  String get unifiedWorkspace;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @noData.
+  ///
+  /// In en, this message translates to:
+  /// **'No records yet'**
+  String get noData;
+
+  /// No description provided for @running.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get running;
+
+  /// No description provided for @stopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get stopped;
+
+  /// No description provided for @unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get unknown;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

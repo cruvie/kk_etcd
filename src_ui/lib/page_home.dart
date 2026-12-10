@@ -5,7 +5,6 @@ import 'package:kk_etcd/pages/page_content/page_content.dart';
 import 'package:kk_kit/kk_util/language.dart';
 import 'package:kk_kit/kk_util/theme_mode.dart';
 
-
 class PageHome extends ConsumerStatefulWidget {
   const PageHome({super.key});
 
@@ -19,12 +18,12 @@ class _PageHomeState extends ConsumerState<PageHome> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      ///设置语言
+      // Apply the saved language.
       ref
           .read(kKULanguageProvider.notifier)
           .changeLang(await StateKKLanguage.getLocale());
 
-      ///设置主题模式
+      // Apply the saved theme mode.
       ref
           .read(kKUThemeModeProvider.notifier)
           .changeThemeMode(await StateKKThemeMode.getThemeMode());
@@ -34,13 +33,7 @@ class _PageHomeState extends ConsumerState<PageHome> {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      body: Column(
-        children: [
-          Expanded(
-            child: PageContent(),
-          ),
-        ],
-      ),
+      body: Column(children: [Expanded(child: PageContent())]),
     );
   }
 }

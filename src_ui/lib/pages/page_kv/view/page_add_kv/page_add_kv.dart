@@ -4,7 +4,7 @@ import 'package:kk_etcd/gen/services/kv/KVPut.pb.dart';
 import 'package:kk_etcd/l10n/l10n.dart';
 import 'package:kk_etcd/pages/page_kv/logic/state_kv.dart';
 
-import 'package:kk_kit/kk_widget/kk_card.dart';
+import 'package:kk_etcd/ui/app_components.dart';
 
 class PageAddKV extends ConsumerStatefulWidget {
   const PageAddKV({super.key});
@@ -27,13 +27,11 @@ class _PageAddKVState extends ConsumerState<PageAddKV> {
         key: _formKey,
         child: ListView(
           children: [
-            KKCard(
+            AppCard(
               padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
               child: TextFormField(
                 controller: _nameController,
-                decoration: InputDecoration(
-                  icon: Text(lTr(context).name),
-                ),
+                decoration: InputDecoration(icon: Text(lTr(context).name)),
                 validator: (String? value) {
                   if (value == null || value.isEmpty) {
                     return 'name empty';
@@ -42,16 +40,14 @@ class _PageAddKVState extends ConsumerState<PageAddKV> {
                 },
               ),
             ),
-            KKCard(
+            AppCard(
               padding: const EdgeInsets.all(20),
               child: TextFormField(
                 controller: _valueController,
                 keyboardType: TextInputType.multiline,
                 maxLines: null,
                 minLines: 10,
-                decoration: InputDecoration(
-                  icon: Text(lTr(context).value),
-                ),
+                decoration: InputDecoration(icon: Text(lTr(context).value)),
                 validator: (String? value) {
                   if (value == null || value.isEmpty) {
                     return 'value empty';
@@ -79,7 +75,7 @@ class _PageAddKVState extends ConsumerState<PageAddKV> {
                 },
                 child: Text(lTr(context).buttonSave),
               ),
-            )
+            ),
           ],
         ),
       ),

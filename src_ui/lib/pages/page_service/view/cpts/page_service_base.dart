@@ -6,6 +6,8 @@ import 'package:kk_etcd/gen/models/pb_service_kk_etcd.pb.dart';
 import 'package:kk_etcd/gen/models/pb_service_registration.pb.dart';
 import 'package:kk_etcd/l10n/l10n.dart';
 import 'package:kk_etcd/pages/page_service/logic/state_service.dart';
+import 'package:kk_etcd/ui/app_components.dart';
+import 'package:kk_etcd/ui/app_theme.dart';
 
 class PageServiceBase extends ConsumerStatefulWidget {
   const PageServiceBase(this.serviceType, this.pbListService, {super.key});
@@ -30,8 +32,6 @@ class _PageServiceBaseState extends ConsumerState<PageServiceBase> {
         .serviceList(ServiceList_Input(serviceType: widget.serviceType));
   }
 
-  final ScrollController _scrollController = ScrollController();
-
   @override
   Widget build(BuildContext context) {
     return SelectionArea(
@@ -41,69 +41,15 @@ class _PageServiceBaseState extends ConsumerState<PageServiceBase> {
           onPressed: initData,
           child: const Icon(Icons.refresh_outlined),
         ),
-        body: Row(
-          children: [
-            Expanded(
-              child: ListView(
-                children: [
-                  Scrollbar(
-                    controller: _scrollController,
-                    child: SingleChildScrollView(
-                      controller: _scrollController,
-                      scrollDirection: Axis.horizontal,
-                      child: DataTable(
-                        dataRowMaxHeight: 70,
-                        columns: <DataColumn>[
-                          DataColumn(
-                            label: Expanded(
-                              child: Text(
-                                lTr(context).name,
-                                style: const TextStyle(
-                                  fontStyle: FontStyle.italic,
-                                ),
-                              ),
-                            ),
-                          ),
-                          DataColumn(
-                            label: Expanded(
-                              child: Text(
-                                lTr(context).address,
-                                style: const TextStyle(
-                                  fontStyle: FontStyle.italic,
-                                ),
-                              ),
-                            ),
-                          ),
-                          DataColumn(
-                            label: Expanded(
-                              child: Text(
-                                lTr(context).status,
-                                style: const TextStyle(
-                                  fontStyle: FontStyle.italic,
-                                ),
-                              ),
-                            ),
-                          ),
-                          DataColumn(
-                            label: Expanded(
-                              child: Text(
-                                lTr(context).action,
-                                style: const TextStyle(
-                                  fontStyle: FontStyle.italic,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                        rows: assembleData(),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            // const Expanded(child: ConfigEdit())
+        body: AppDataTable(
+          columns: <DataColumn>[
+            DataColumn(label: Text(lTr(context).name)),
+            DataColumn(label: Text(lTr(context).address)),
+            DataColumn(label: Text(lTr(context).status)),
+            DataColumn(label: Text(lTr(context).action)),
           ],
+          rows: assembleData(),
+          emptyIcon: Icons.hub_outlined,
         ),
       ),
     );
@@ -134,22 +80,15 @@ class _PageServiceBaseState extends ConsumerState<PageServiceBase> {
             DataCell(Text(element.serviceRegistration.serviceAddr)),
             DataCell(getServiceStatus(element.status)),
             DataCell(
-              Row(
-                children: [
-                  Flexible(
-                    child: ElevatedButton(
-                      onPressed: () async {
-                        await readService.deregisterService(
-                          DeregisterService_Input(service: element),
-                        );
-                      },
-                      child: Text(
-                        lTr(context).delete,
-                        style: const TextStyle(color: Colors.red),
-                      ),
-                    ),
-                  ),
-                ],
+              AppTableAction(
+                label: lTr(context).delete,
+                icon: Icons.link_off_outlined,
+                danger: true,
+                onPressed: () async {
+                  await readService.deregisterService(
+                    DeregisterService_Input(service: element),
+                  );
+                },
               ),
             ),
           ],
@@ -162,20 +101,24 @@ class _PageServiceBaseState extends ConsumerState<PageServiceBase> {
   Widget getServiceStatus(PBService_ServiceStatus status) {
     switch (status) {
       case PBService_ServiceStatus.RUNNING:
-        {
-          return const Chip(
-            label: Text("Running"),
-            backgroundColor: Colors.green,
-          );
-        }
+        return AppStatusPill(
+          label: lTr(context).running,
+          color: const Color(0xFF22C55E),
+        );
       case PBService_ServiceStatus.STOP:
-        return const Chip(label: Text("Stop"), backgroundColor: Colors.red);
+        return AppStatusPill(
+          label: lTr(context).stopped,
+          color: AppPalette.danger,
+        );
       case PBService_ServiceStatus.UNKNOWN:
-        return const Chip(
-          label: Text("UnKnown"),
-          backgroundColor: Colors.orange,
+        return AppStatusPill(
+          label: lTr(context).unknown,
+          color: AppPalette.warning,
         );
     }
-    return const Chip(label: Text("UnKnown"), backgroundColor: Colors.orange);
+    return AppStatusPill(
+      label: lTr(context).unknown,
+      color: AppPalette.warning,
+    );
   }
 }

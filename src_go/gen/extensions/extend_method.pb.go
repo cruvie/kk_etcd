@@ -25,9 +25,9 @@ type InterceptorType int32
 
 const (
 	InterceptorType_INTERCEPTOR_TYPE_UNSPECIFIED InterceptorType = 0
-	// 认证拦截器
+	// Authentication interceptor.
 	InterceptorType_INTERCEPTOR_TYPE_AUTH InterceptorType = 1
-	// 内部调用拦截器
+	// Internal-only interceptor.
 	InterceptorType_INTERCEPTOR_TYPE_INTERNAL_ONLY InterceptorType = 2
 )
 

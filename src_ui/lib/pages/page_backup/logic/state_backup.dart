@@ -9,7 +9,7 @@ import 'package:kk_etcd/page_routes/router_util.dart';
 import 'package:kk_etcd/utils/connect/client.dart';
 
 import 'package:kk_kit/kk_util/log.dart';
-import 'package:kk_kit/kk_widget/kk_snack_bar.dart';
+import 'package:kk_etcd/ui/app_components.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'state_backup.g.dart';
@@ -31,7 +31,7 @@ class Backup extends _$Backup {
       resp = await backupClientStub.snapshot(param);
     } catch (e) {
       log.info("snapshot $e");
-      KKSnackBar.error(getGlobalCtx(), const Text('failed to snapshot'));
+      AppSnackBar.error(getGlobalCtx(), const Text('failed to snapshot'));
     }
     return resp;
   }
@@ -42,7 +42,7 @@ class Backup extends _$Backup {
       resp = await backupClientStub.snapshotRestore(param);
     } catch (e) {
       log.info("snapshotRestore $e");
-      KKSnackBar.error(
+      AppSnackBar.error(
         getGlobalCtx(),
         const Text('failed to get snapshotRestore'),
       );
@@ -74,7 +74,7 @@ class Backup extends _$Backup {
     bool succeed = false;
     try {
       await backupClientStub.allKVsRestore(param);
-      KKSnackBar.ok(
+      AppSnackBar.ok(
         getGlobalCtx(),
         const Text("restore succeed"),
         duration: const Duration(seconds: 10),
@@ -82,7 +82,7 @@ class Backup extends _$Backup {
       succeed = true;
     } catch (e) {
       log.info("allKVsRestore $e");
-      KKSnackBar.error(
+      AppSnackBar.error(
         getGlobalCtx(),
         const Text('failed to AllKVsRestore'),
         duration: const Duration(seconds: 10),

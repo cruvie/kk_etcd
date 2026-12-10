@@ -64,7 +64,7 @@ func TestSnapshotInfo(t *testing.T) {
 	mgrBackup := kk_etcd.NewBackupClient()
 	snapshotPath := os.Getenv("KK_ETCD_TEST_SNAPSHOT")
 	if snapshotPath == "" {
-		t.Skip("KK_ETCD_TEST_SNAPSHOT 未配置")
+		t.Skip("KK_ETCD_TEST_SNAPSHOT is not configured")
 	}
 	bytes, err := os.ReadFile(snapshotPath)
 	if err != nil {

@@ -7,7 +7,7 @@ import 'package:kk_etcd/page_routes/router_util.dart';
 import 'package:kk_etcd/utils/connect/client.dart';
 
 import 'package:kk_kit/kk_util/log.dart';
-import 'package:kk_kit/kk_widget/kk_snack_bar.dart';
+import 'package:kk_etcd/ui/app_components.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'state_service.g.dart';
@@ -28,7 +28,7 @@ class Service extends _$Service {
     bool finished = false;
     try {
       ServiceList_Output resp = await serviceClientStub.serviceList(param);
-      
+
       switch (param.serviceType) {
         case PBServiceType.HTTP:
           {
@@ -45,7 +45,7 @@ class Service extends _$Service {
             );
           }
         case PBServiceType.UNKNOWN:
-        // TODO: Handle this case.
+          // TODO: Handle this case.
           break;
       }
 
@@ -53,7 +53,7 @@ class Service extends _$Service {
       finished = true;
     } catch (e) {
       log.info("serviceList $e");
-      KKSnackBar.error(
+      AppSnackBar.error(
         getGlobalCtx(),
         const Text('failed to get service list!'),
       );
@@ -66,13 +66,13 @@ class Service extends _$Service {
     bool finished = false;
     try {
       await serviceClientStub.deregisterService(param);
-      
+
       switch (param.service.serviceRegistration.serviceType) {
         case PBServiceType.HTTP:
           {
             state.pbListServiceHttp.listService.removeWhere((e) {
               return (e.serviceRegistration.serviceName ==
-                  param.service.serviceRegistration.serviceName) &&
+                      param.service.serviceRegistration.serviceName) &&
                   (e.serviceRegistration.serviceAddr ==
                       param.service.serviceRegistration.serviceAddr);
             });
@@ -81,18 +81,18 @@ class Service extends _$Service {
           {
             state.pbListServiceGrpc.listService.removeWhere((e) {
               return (e.serviceRegistration.serviceName ==
-                  param.service.serviceRegistration.serviceName) &&
+                      param.service.serviceRegistration.serviceName) &&
                   (e.serviceRegistration.serviceAddr ==
                       param.service.serviceRegistration.serviceAddr);
             });
           }
         case PBServiceType.UNKNOWN:
-        // TODO: Handle this case.
+          // TODO: Handle this case.
           break;
       }
 
       ref.notifyListeners();
-      KKSnackBar.ok(getGlobalCtx(), const Text("deregister success"));
+      AppSnackBar.ok(getGlobalCtx(), const Text("deregister success"));
       finished = true;
     } catch (e) {
       log.info("deregisterService $e");

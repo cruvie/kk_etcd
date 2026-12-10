@@ -7,6 +7,7 @@ import 'package:kk_etcd/gen/models/pb_kv_kk_etcd.pb.dart';
 
 import 'package:kk_etcd/l10n/l10n.dart';
 import 'package:kk_etcd/pages/page_kv/logic/state_kv.dart';
+import 'package:kk_etcd/ui/app_components.dart';
 
 import 'cpts/kv_edit.dart';
 
@@ -28,8 +29,6 @@ class _PageKVState extends ConsumerState<PageKV> {
     await ref.read(kVProvider.notifier).kVList(KVList_Input());
   }
 
-  final ScrollController _scrollController = ScrollController();
-
   @override
   Widget build(BuildContext context) {
     ref.read(kVProvider.notifier);
@@ -44,42 +43,16 @@ class _PageKVState extends ConsumerState<PageKV> {
         body: Row(
           children: [
             Expanded(
-              child: ListView(
-                children: [
-                  Scrollbar(
-                    controller: _scrollController,
-                    child: SingleChildScrollView(
-                      controller: _scrollController,
-                      scrollDirection: Axis.horizontal,
-                      child: DataTable(
-                        columns: <DataColumn>[
-                          DataColumn(
-                            label: Expanded(
-                              child: Text(
-                                lTr(context).name,
-                                style: const TextStyle(
-                                    fontStyle: FontStyle.italic),
-                              ),
-                            ),
-                          ),
-                          DataColumn(
-                            label: Expanded(
-                              child: Text(
-                                lTr(context).action,
-                                style: const TextStyle(
-                                    fontStyle: FontStyle.italic),
-                              ),
-                            ),
-                          ),
-                        ],
-                        rows: assembleData(),
-                      ),
-                    ),
-                  )
+              child: AppDataTable(
+                columns: <DataColumn>[
+                  DataColumn(label: Text(lTr(context).name)),
+                  DataColumn(label: Text(lTr(context).action)),
                 ],
+                rows: assembleData(),
+                emptyIcon: Icons.key_off_outlined,
               ),
             ),
-            const Expanded(child: KVEdit())
+            const Expanded(child: KVEdit()),
           ],
         ),
       ),
@@ -94,33 +67,26 @@ class _PageKVState extends ConsumerState<PageKV> {
       kvDataRows.add(
         DataRow(
           cells: <DataCell>[
+            DataCell(Text(element.key, overflow: TextOverflow.visible)),
             DataCell(
-              Text(element.key, overflow: TextOverflow.visible),
-            ),
-            DataCell(
-              Row(
+              Wrap(
+                spacing: 4,
                 children: [
-                  ElevatedButton(
+                  AppTableAction(
+                    label: lTr(context).view,
+                    icon: Icons.visibility_outlined,
                     onPressed: () {
-                      readKV.kVGet(
-                        KVGet_Input(
-                          key: element.key,
-                        ),
-                      );
+                      readKV.kVGet(KVGet_Input(key: element.key));
                     },
-                    child: Text(lTr(context).view),
                   ),
-                  ElevatedButton(
+                  AppTableAction(
+                    label: lTr(context).delete,
+                    icon: Icons.delete_outline,
+                    danger: true,
                     onPressed: () {
-                      readKV.kVDel(KVDel_Input(
-                        key: element.key,
-                      ));
+                      readKV.kVDel(KVDel_Input(key: element.key));
                     },
-                    child: Text(
-                      lTr(context).delete,
-                      style: const TextStyle(color: Colors.red),
-                    ),
-                  )
+                  ),
                 ],
               ),
             ),

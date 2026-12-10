@@ -44,15 +44,11 @@ class _PageServiceState extends ConsumerState<PageService>
         children: [
           PageServiceBase(
             PBServiceType.HTTP,
-            ref
-                .watch(serviceProvider)
-                .pbListServiceHttp,
+            ref.watch(serviceProvider).pbListServiceHttp,
           ),
           PageServiceBase(
             PBServiceType.GRPC,
-            ref
-                .watch(serviceProvider)
-                .pbListServiceGrpc,
+            ref.watch(serviceProvider).pbListServiceGrpc,
           ),
         ],
       ),

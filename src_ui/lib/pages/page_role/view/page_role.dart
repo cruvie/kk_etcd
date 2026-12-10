@@ -5,6 +5,7 @@ import 'package:kk_etcd/gen/services/role/RoleDelete.pb.dart';
 import 'package:kk_etcd/gen/models/pb_role_kk_etcd.pb.dart';
 import 'package:kk_etcd/l10n/l10n.dart';
 import 'package:kk_etcd/pages/page_role/logic/state_role.dart';
+import 'package:kk_etcd/ui/app_components.dart';
 
 import 'cpts/role_edit.dart';
 
@@ -26,8 +27,6 @@ class _PageRoleState extends ConsumerState<PageRole> {
     await ref.read(roleProvider.notifier).roleList();
   }
 
-  final ScrollController _scrollController = ScrollController();
-
   @override
   Widget build(BuildContext context) {
     ref.read(roleProvider.notifier);
@@ -37,39 +36,13 @@ class _PageRoleState extends ConsumerState<PageRole> {
         children: [
           Expanded(
             flex: 2,
-            child: ListView(
-              children: [
-                Scrollbar(
-                  controller: _scrollController,
-                  child: SingleChildScrollView(
-                    controller: _scrollController,
-                    scrollDirection: Axis.horizontal,
-                    child: DataTable(
-                      columns: <DataColumn>[
-                        DataColumn(
-                          label: Expanded(
-                            child: Text(
-                              lTr(context).role,
-                              style:
-                              const TextStyle(fontStyle: FontStyle.italic),
-                            ),
-                          ),
-                        ),
-                        DataColumn(
-                          label: Expanded(
-                            child: Text(
-                              lTr(context).action,
-                              style:
-                              const TextStyle(fontStyle: FontStyle.italic),
-                            ),
-                          ),
-                        ),
-                      ],
-                      rows: assembleData(),
-                    ),
-                  ),
-                )
+            child: AppDataTable(
+              columns: <DataColumn>[
+                DataColumn(label: Text(lTr(context).role)),
+                DataColumn(label: Text(lTr(context).action)),
               ],
+              rows: assembleData(),
+              emptyIcon: Icons.admin_panel_settings_outlined,
             ),
           ),
           Row(
@@ -80,9 +53,10 @@ class _PageRoleState extends ConsumerState<PageRole> {
                 onPressed: initData,
                 child: const Icon(Icons.refresh_outlined),
               ),
-            ],),
+            ],
+          ),
           const Divider(),
-          const Expanded(flex: 3, child: RoleEdit())
+          const Expanded(flex: 3, child: RoleEdit()),
         ],
       ),
     );
@@ -98,25 +72,24 @@ class _PageRoleState extends ConsumerState<PageRole> {
           cells: <DataCell>[
             DataCell(Text(element.name)),
             DataCell(
-              Row(
+              Wrap(
+                spacing: 4,
                 children: [
-                  ElevatedButton(
+                  AppTableAction(
+                    label: lTr(context).view,
+                    icon: Icons.visibility_outlined,
                     onPressed: () {
                       readRole.setCurrentRole(element);
                     },
-                    child: Text(lTr(context).view),
                   ),
-                  ElevatedButton(
+                  AppTableAction(
+                    label: lTr(context).delete,
+                    icon: Icons.delete_outline,
+                    danger: true,
                     onPressed: () {
-                      readRole.roleDelete(RoleDelete_Input(
-                        name: element.name,
-                      ));
+                      readRole.roleDelete(RoleDelete_Input(name: element.name));
                     },
-                    child: Text(
-                      lTr(context).delete,
-                      style: const TextStyle(color: Colors.red),
-                    ),
-                  )
+                  ),
                 ],
               ),
             ),

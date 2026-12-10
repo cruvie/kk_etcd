@@ -8,7 +8,7 @@ import 'package:kk_etcd/page_routes/router_util.dart';
 import 'package:kk_etcd/utils/connect/client.dart';
 
 import 'package:kk_kit/kk_util/log.dart';
-import 'package:kk_kit/kk_widget/kk_snack_bar.dart';
+import 'package:kk_etcd/ui/app_components.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'state_kv.g.dart';
@@ -66,7 +66,7 @@ class KV extends _$KV {
       result = true;
     } catch (e) {
       log.info("kVGet $e");
-      KKSnackBar.error(getGlobalCtx(), const Text('failed to get config !'));
+      AppSnackBar.error(getGlobalCtx(), const Text('failed to get config !'));
       result = false;
     }
     return result;
@@ -76,11 +76,11 @@ class KV extends _$KV {
     bool finished = false;
     try {
       await kvClientStub.kVPut(param);
-      KKSnackBar.ok(getGlobalCtx(), const Text("update succeed"));
+      AppSnackBar.ok(getGlobalCtx(), const Text("update succeed"));
       finished = true;
     } catch (e) {
       log.info("kVPut $e");
-      KKSnackBar.error(getGlobalCtx(), const Text('update failed'));
+      AppSnackBar.error(getGlobalCtx(), const Text('update failed'));
     }
     return finished;
   }
@@ -89,15 +89,13 @@ class KV extends _$KV {
     bool finished = false;
     try {
       await kvClientStub.kVDel(param);
-      KKSnackBar.ok(getGlobalCtx(), const Text("delete succeed"));
-      state.pbKVList.listKv.removeWhere(
-        (element) => element.key == param.key,
-      );
+      AppSnackBar.ok(getGlobalCtx(), const Text("delete succeed"));
+      state.pbKVList.listKv.removeWhere((element) => element.key == param.key);
       ref.notifyListeners();
       finished = true;
     } catch (e) {
       log.info("kVDel $e");
-      KKSnackBar.error(getGlobalCtx(), const Text('delete failed'));
+      AppSnackBar.error(getGlobalCtx(), const Text('delete failed'));
     }
     return finished;
   }
