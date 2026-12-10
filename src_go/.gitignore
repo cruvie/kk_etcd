@@ -2,4 +2,4 @@
 vendor
 bin
 runtime
-config.toml
+/config.toml

@@ -7,24 +7,24 @@ import (
 	"gitee.com/cruvie/kk_kit/go/kk_env"
 	"gitee.com/cruvie/kk_kit/go/kk_stage"
 	"github.com/cruvie/kk_etcd/src_go/internal/utils/consts"
-	"gopkg.in/yaml.v3"
+	"github.com/pelletier/go-toml/v2"
 )
 
 var Config config
 
-const defaultConfigPath = "internal/config/config.yml"
+const defaultConfigPath = "internal/config/config.toml"
 
 type config struct {
-	Port         int    `yaml:"Port"`
-	DebugMode    bool   `yaml:"DebugMode"`
-	RootPassword string `yaml:"RootPassword"`
+	Port         int    `toml:"port"`
+	DebugMode    bool   `toml:"debug_mode"`
+	RootPassword string `toml:"root_password"`
 	Etcd         struct {
-		Endpoints []string `yaml:"Endpoints"`
-	} `yaml:"Etcd"`
+		Endpoints []string `toml:"endpoints"`
+	} `toml:"etcd"`
 	JWT struct {
-		Key        string `yaml:"Key"`
-		ExpireTime int    `yaml:"ExpireTime"`
-	} `yaml:"JWT"`
+		Key        string `toml:"key"`
+		ExpireTime int    `toml:"expire_time"`
+	} `toml:"jwt"`
 }
 
 func InitConfig(configPaths ...string) {
@@ -42,9 +42,9 @@ func InitConfig(configPaths ...string) {
 		panic(err)
 	}
 
-	err = yaml.Unmarshal(data, &Config)
+	err = toml.Unmarshal(data, &Config)
 	if err != nil {
-		slog.Error("unable to unmarshal config.yaml", "err", err)
+		slog.Error("unable to unmarshal config.toml", "err", err)
 		panic(err)
 	}
 }

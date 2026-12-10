@@ -19,6 +19,7 @@ require (
 	connectrpc.com/connect/v2 v2.2.0
 	gitee.com/cruvie/kk_kit v0.1.5-0.20261203094155-e36ec348b795
 	github.com/grpc-ecosystem/go-grpc-middleware/v2 v2.3.4
+	github.com/pelletier/go-toml/v2 v2.4.3
 	go.etcd.io/etcd/api/v3 v3.7.4
 	go.etcd.io/etcd/client/v3 v3.7.4
 	google.golang.org/grpc v1.85.1
@@ -221,7 +222,6 @@ require (
 	github.com/opencontainers/image-spec v1.1.1 // indirect
 	github.com/pandatix/go-abnf v0.5.5 // indirect
 	github.com/pelletier/go-toml v1.9.5 // indirect
-	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
 	github.com/petermattis/goid v0.0.0-20261125140513-578663ba5663 // indirect
 	github.com/prometheus/client_golang v1.25.0 // indirect
 	github.com/prometheus/client_model v0.6.3 // indirect

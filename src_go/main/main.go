@@ -19,7 +19,7 @@ import (
 )
 
 func main() {
-	configPath := flag.String("config", "", "path to the configuration file; defaults to internal/config/config.yml")
+	configPath := flag.String("config", "", "path to the configuration file; defaults to internal/config/config.toml")
 	flag.Parse()
 	config.InitConfig(*configPath)
 

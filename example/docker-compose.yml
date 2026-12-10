@@ -27,12 +27,12 @@ services:
         GOVERSION: 1.27.0
     image: kk-etcd-go:local
     pull_policy: never
-    command: ["--config", "/app/config/config.yml"]
+    command: ["--config", "/app/config/config.toml"]
     ports:
       - "2333:2333"
       - "2444:2444"
     volumes:
-      - ./config.yml:/app/config/config.yml:ro
+      - ./config.toml:/app/config/config.toml:ro
       - ./runtime/logs:/logs
       - ./runtime/dump:/dump
     depends_on:

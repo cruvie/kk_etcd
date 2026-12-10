@@ -1,0 +1,13 @@
+port = 2333
+debug_mode = true
+
+# Initial etcd root password used to bootstrap authentication.
+root_password = "root"
+
+[etcd]
+endpoints = ["http://etcd:2379"]
+
+[jwt]
+# JWT is currently disabled; retained for compatibility.
+key = "local-development-key"
+expire_time = 1440

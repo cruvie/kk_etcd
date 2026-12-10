@@ -6,5 +6,5 @@
 - Keep generated code exactly as emitted by the generator and do not edit it manually. Write hand-written explanatory comments in English.
 - Do not commit or print configuration secrets or real credentials. Tests must not touch real etcd data.
 - After changing hand-written code, first run `go test -run '^$' ./...` to verify compilation, then run the full `go test ./...` and `just lint` as needed.
-- Run the server from the repository root with `just go run`. By default it reads `src_go/internal/config/config.yml`; use `go run ./main --config /path/to/config.yml` or set `KK_ETCD_CONFIG=/path/to/config.yml` when starting from this directory with a different file.
+- Run the server from the repository root with `just go run`. By default it reads `src_go/internal/config/config.toml`; use `go run ./main --config /path/to/config.toml` or set `KK_ETCD_CONFIG=/path/to/config.toml` when starting from this directory with a different file.
 - Code in `internal/service_housekeeper` must use `internal_client.GlobalStage` only.

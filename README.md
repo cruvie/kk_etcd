@@ -86,7 +86,7 @@ The Go server can also run directly when a local etcd instance is available:
 just go run
 ```
 
-The default server configuration is `src_go/internal/config/config.yml`. Pass `--config` or set `KK_ETCD_CONFIG` to use another file.
+The default server configuration is `src_go/internal/config/config.toml`. Pass `--config` or set `KK_ETCD_CONFIG` to use another file.
 
 ## SDK
 

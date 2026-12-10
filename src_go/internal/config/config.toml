@@ -1,0 +1,15 @@
+port = 2333
+debug_mode = true
+
+# RootPassword is the password of the etcd root user.
+# If authentication is disabled, this password is used to initialize the root user and enable auth.
+root_password = "root"
+
+[etcd]
+endpoints = ["http://127.0.0.1:2379"]
+
+[jwt]
+# JWT is currently disabled and remains for configuration compatibility.
+key = "You are on your way to prison"
+# Lifetime in minutes.
+expire_time = 1440

@@ -21,7 +21,7 @@ RUN apk add --no-cache ca-certificates tzdata
 WORKDIR /app/src_go
 COPY --from=build /out/kk-etcd /usr/local/bin/kk-etcd
 COPY --from=etcd /usr/local/bin/etcdutl /usr/local/bin/etcdutl
-COPY src_go/internal/config/config.yml /app/src_go/internal/config/config.yml
+COPY src_go/internal/config/config.toml /app/src_go/internal/config/config.toml
 
 EXPOSE 2333 2444
 
