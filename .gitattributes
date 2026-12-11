@@ -1,5 +1,5 @@
 # Keep generated protocol, ConnectRPC, Riverpod, and localization code out of GitHub language statistics.
-src_go/gen/** linguist-generated=true linguist-detectable=false
+# src_go/gen/** linguist-generated=true linguist-detectable=false
 src_ui/lib/gen/** linguist-generated=true linguist-detectable=false
 src_ui/lib/**/*.g.dart linguist-generated=true linguist-detectable=false
 src_ui/lib/l10n/generated/** linguist-generated=true linguist-detectable=false
